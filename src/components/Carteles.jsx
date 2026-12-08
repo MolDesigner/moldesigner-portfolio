@@ -90,6 +90,12 @@ const POSTERS = [
 
 function FullscreenViewer({ poster, onClose: close, onZoom }) {
   const [closing, onClose] = useExitClose(close)
+  const closeBtnRef = useRef(null)
+
+  useEffect(() => {
+    closeBtnRef.current?.focus({ preventScroll: true })
+  }, [])
+
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
@@ -109,21 +115,21 @@ function FullscreenViewer({ poster, onClose: close, onZoom }) {
       aria-modal="true"
       data-closing={closing || undefined}
       aria-label={poster.title}
-      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/97 px-3 pt-3 pb-4 backdrop-blur-sm sm:px-6 sm:pt-5"
+      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/97 px-3 pt-3 pb-4 backdrop-blur-md sm:px-6 sm:pt-5"
     >
       <div className="modal-panel flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-zinc-100">{poster.short}</p>
-          <p className="truncate font-mono text-[11px] text-zinc-500">
+          <p className="truncate font-mono text-[11px] text-zinc-500 tabular-nums">
             {poster.year} · {poster.event}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           <a href={poster.pdf} target="_blank" rel="noreferrer" aria-label="Abrir PDF" className="tool-btn">
-            <Download className="size-4" />
+            <Download className="size-4" aria-hidden="true" />
           </a>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="tool-btn">
-            <X className="size-5" />
+          <button ref={closeBtnRef} type="button" onClick={onClose} aria-label="Cerrar" className="tool-btn">
+            <X className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -203,12 +209,15 @@ export default function Carteles() {
                     type="button"
                     onClick={() => setCurrent(index)}
                     aria-pressed={active}
-                    className={`flex w-full items-center gap-3 rounded-lg border p-2 text-left transition-ui ${
+                    className={`relative flex w-full items-center gap-3 overflow-hidden rounded-xl border p-2.5 text-left transition-ui ${
                       active
-                        ? 'border-accent/40 bg-accent/[0.06]'
-                        : 'border-line bg-surface/60 hover:border-fg/15'
+                        ? 'border-accent/45 bg-accent/[0.07] shadow-xs'
+                        : 'border-line bg-surface/85 can-hover:hover:border-accent/30 can-hover:hover:bg-surface'
                     }`}
                   >
+                    {active && (
+                      <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-accent" />
+                    )}
                     <img
                       src={item.preview}
                       alt=""
@@ -216,13 +225,13 @@ export default function Carteles() {
                       height={56}
                       loading="lazy"
                       decoding="async"
-                      className="h-14 w-[42px] shrink-0 rounded-sm object-cover object-top"
+                      className="h-14 w-[42px] shrink-0 rounded-sm border border-line/70 object-cover object-top"
                     />
                     <span className="min-w-0">
-                      <span className={`block text-sm leading-snug ${active ? 'text-zinc-100' : 'text-zinc-300'}`}>
+                      <span className={`block text-sm leading-snug ${active ? 'font-medium text-zinc-100' : 'text-zinc-300'}`}>
                         {item.short}
                       </span>
-                      <span className="mt-0.5 block font-mono text-[11px] text-zinc-500">
+                      <span className="mt-0.5 block font-mono text-[11px] text-zinc-500 tabular-nums">
                         {item.year}
                         {item.number && ` · cartel ${item.number}`}
                         {item.award && ' · premiado'}
@@ -259,7 +268,7 @@ export default function Carteles() {
               <button
                 type="button"
                 onClick={() => setFullscreen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-ink transition-ui hover:bg-accent/85"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-ink shadow-xs transition-ui can-hover:hover:-translate-y-px can-hover:hover:opacity-90"
               >
                 <Expand className="size-4" aria-hidden="true" />
                 Pantalla completa
@@ -268,7 +277,7 @@ export default function Carteles() {
                 href={poster.pdf}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-fg/[0.03] px-4 text-sm text-zinc-100 transition-ui hover:border-fg/20"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-medium text-zinc-100 transition-ui can-hover:hover:border-accent/40"
               >
                 <Download className="size-4" aria-hidden="true" />
                 Abrir PDF
@@ -278,14 +287,16 @@ export default function Carteles() {
         </div>
 
         {/* El cartel ocupa la columna ancha a su proporción real (3:4). */}
-        <div data-reveal className="hud rounded-lg border border-line bg-surface/60 p-3 sm:p-4 lg:col-span-8">
+        <div data-reveal className="hud min-w-0 rounded-2xl border border-line bg-surface p-3 sm:p-4 lg:col-span-8">
           {/* Deslizamiento vertical: el cartel anterior sube y sale mientras el
-              nuevo entra desde abajo, juntos (al retroceder, al revés). */}
+              nuevo entra desde abajo, y se desmonta al terminar la salida. */}
           <div className="relative aspect-[3/4.35] w-full overflow-hidden">
             {previous !== null && previous !== current && (
               <div
                 key={`salida-${previous}-${current}`}
                 aria-hidden="true"
+                inert
+                onAnimationEnd={(event) => event.target === event.currentTarget && setPrevious(null)}
                 className={`pointer-events-none absolute inset-0 ${dir < 0 ? 'slide-out-down' : 'slide-out-up'}`}
               >
                 <ZoomCanvas src={POSTERS[previous].preview} preview={POSTERS[previous].preview} alt="" />

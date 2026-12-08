@@ -107,16 +107,20 @@ export default function Divulgacion() {
           href={INSTAGRAM_URL}
           target="_blank"
           rel="noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] text-zinc-100 transition-ui hover:border-accent/40 hover:bg-accent/[0.06]"
+          className="mt-5 inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-zinc-100 shadow-xs transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.06]"
         >
-          <InstagramIcon className="size-4" />
+          <InstagramIcon className="size-4 text-accent" />
           Más divulgación en Instagram · {INSTAGRAM_HANDLE}
         </a>
       </header>
 
       <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-        <div data-reveal className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-none">
-          <div className="hud relative overflow-hidden rounded-2xl border border-line bg-black">
+        <div data-reveal className="mx-auto w-full min-w-0 max-w-[420px] lg:col-span-5 lg:max-w-none">
+          <div
+            className={`hud relative overflow-hidden rounded-2xl border bg-black transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)] ${
+              playing ? 'border-accent/55 ring-4 ring-accent/12' : 'border-line'
+            }`}
+          >
             <video
               ref={videoRef}
               onLoadedMetadata={(event) => {
@@ -140,7 +144,7 @@ export default function Divulgacion() {
               <button
                 type="button"
                 onClick={enableSound}
-                className="absolute top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-ui hover:bg-black/85"
+                className="absolute top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/75 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-ui can-hover:hover:bg-black/90"
               >
                 <Volume2 className="size-4" aria-hidden="true" />
                 Activar sonido
@@ -149,13 +153,13 @@ export default function Divulgacion() {
           </div>
         </div>
 
-        <div data-reveal className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-7">
+        <div data-reveal className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-24 lg:col-span-7">
           <div
-            className={`hud rounded-2xl border bg-surface p-3 transition-[border-color,box-shadow] duration-300 ease-[var(--ease-out)] sm:p-4 ${
-              playing ? 'border-accent/50 ring-4 ring-accent/10' : 'border-line'
+            className={`hud min-w-0 overflow-hidden rounded-2xl border bg-surface p-3 transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:p-4 ${
+              playing ? 'border-accent/55 ring-4 ring-accent/12' : 'border-line'
             }`}
           >
-            <div className="aspect-[4/3.4] w-full">
+            <div className="aspect-[4/3.4] w-full min-w-0 overflow-hidden">
               <ZoomCanvas
                 src={AWARD.scan}
                 preview={AWARD.preview}
@@ -167,7 +171,7 @@ export default function Divulgacion() {
 
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-md border border-amber-500/25 bg-amber-300/[0.08] px-2.5 py-1 text-xs text-amber-800">
+              <p className="inline-flex items-center gap-2 rounded-md border border-amber-500/25 bg-amber-400/[0.09] px-2.5 py-1 text-xs font-medium text-amber-800">
                 <Award className="size-3.5" aria-hidden="true" />
                 Primer lugar, concurso de divulgación científica
               </p>
@@ -179,7 +183,7 @@ export default function Divulgacion() {
               href={AWARD.pdf}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] text-zinc-100 transition-ui hover:border-accent/40 hover:bg-accent/[0.06]"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-zinc-100 transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.06]"
             >
               <Download className="size-4" aria-hidden="true" />
               Abrir la constancia

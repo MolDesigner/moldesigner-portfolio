@@ -12,7 +12,7 @@ export default function AutoplayControls({ running, paused, setPaused, delay, st
         aria-label={paused ? `Reanudar la rotación de ${label}` : `Pausar la rotación de ${label}`}
         className="tool-btn size-8"
       >
-        {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
+        {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
       </button>
       <div aria-hidden="true" className="h-px w-24 overflow-hidden rounded-full bg-zinc-800">
         <div

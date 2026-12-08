@@ -30,11 +30,12 @@ export default function ProteinViewer({ src, ligand, caption }) {
   const hostRef = useRef(null)
   const viewerRef = useRef(null)
   const [status, setStatus] = useState('loading')
-  const [spinning, setSpinning] = useState(true)
+  const [spinning, setSpinning] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     let cancelled = false
     const host = hostRef.current
+    const shouldSpin = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // La rueda sola sigue desplazando la página; con Ctrl/⌘ hace zoom en la
     // molécula. Detener la propagación en fase de captura impide que 3Dmol la
@@ -75,7 +76,7 @@ export default function ProteinViewer({ src, ligand, caption }) {
         }
         frameSite(viewer, ligand, 0)
         viewer.render()
-        viewer.spin(SPIN_AXIS, 0.4)
+        if (shouldSpin) viewer.spin(SPIN_AXIS, 0.4)
         viewerRef.current = viewer
         setStatus('ready')
       } catch {
@@ -122,17 +123,17 @@ export default function ProteinViewer({ src, ligand, caption }) {
             {status === 'error' ? 'No se pudo cargar la estructura.' : 'Cargando estructura…'}
           </p>
         )}
-        <div className="absolute top-3 right-3 flex gap-1">
-          <button type="button" onClick={toggleSpin} aria-label={spinning ? 'Pausar giro' : 'Girar'} className="tool-btn bg-ink/70">
-            {spinning ? <Pause className="size-4" /> : <Play className="size-4" />}
+        <div className="absolute top-3 right-3 flex gap-1.5">
+          <button type="button" onClick={toggleSpin} aria-label={spinning ? 'Pausar giro' : 'Girar'} className="tool-btn bg-surface/80 backdrop-blur-md">
+            {spinning ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
           </button>
           {ligand && (
-            <button type="button" onClick={focusLigand} aria-label="Volver al sitio de unión" title="Volver al sitio de unión" className="tool-btn bg-ink/70">
-              <Crosshair className="size-4" />
+            <button type="button" onClick={focusLigand} aria-label="Volver al sitio de unión" title="Volver al sitio de unión" className="tool-btn bg-surface/80 backdrop-blur-md">
+              <Crosshair className="size-4" aria-hidden="true" />
             </button>
           )}
-          <button type="button" onClick={reset} aria-label="Ver la proteína completa" title="Ver la proteína completa" className="tool-btn bg-ink/70">
-            <RotateCcw className="size-4" />
+          <button type="button" onClick={reset} aria-label="Ver la proteína completa" title="Ver la proteína completa" className="tool-btn bg-surface/80 backdrop-blur-md">
+            <RotateCcw className="size-4" aria-hidden="true" />
           </button>
         </div>
         <p className="pointer-events-none absolute bottom-3 left-3 hidden font-mono text-[10px] text-zinc-500 sm:block">

@@ -1,83 +1,94 @@
 @import "tailwindcss";
 
 @theme {
-  /* Pareja «Academic/Research» de UI/UX Pro Max: Crimson Pro para titulares,
-     de tono editorial y científico, y Atkinson Hyperlegible para el texto,
-     diseñada para máxima legibilidad. Plex Mono queda para los datos. */
+  /* Pareja editorial científica: Crimson Pro (con cursiva óptica real) para
+     titulares y citas, Atkinson Hyperlegible para cuerpo de máxima legibilidad
+     e IBM Plex Mono para métricas, fechas y etiquetas técnicas. */
   --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
 
-  /* Paleta clara «Research Lab» (UI/UX Pro Max): fondo #F8FAFC, tarjetas
-     blancas, texto #0F172A. El acento conserva la idea de la fluoresceína,
-     excitación en azul y emisión en verde, en tonos con contraste AA. */
-  --color-ink: #f8fafc;
+  /* Paleta clara «Optical Lab»: papel frío limpio (#F6F8FB), tarjetas blancas
+     con relieve especular y acento inspirado en el espectro de fluoresceína
+     (excitación 491 nm en azul cobalto → emisión 514 nm en verde esmeralda). */
+  --color-ink: #f6f8fb;
   --color-surface: #ffffff;
-  --color-fg: #0f172a;
-  --color-line: #dbe3ee;
-  --color-accent: #2563eb;
-  --color-accent-2: #1e3a5f;
-  --color-accent-3: #047857;
+  --color-surface-2: #edf2f8;
+  --color-fg: #0b1324;
+  --color-line: #d6e0ec;
+  --color-accent: #1d5bd6;
+  --color-accent-2: #17365d;
+  --color-accent-3: #057a55;
 
-  /* La escala zinc se invierte: los componentes usan zinc-100 para el texto
-     más fuerte y zinc-500 para el secundario, así que basta con redefinirla.
-     Todos los tonos de texto cumplen 4.5:1 sobre blanco. */
-  --color-zinc-100: #0f172a;
-  --color-zinc-200: #1e293b;
-  --color-zinc-300: #334155;
-  --color-zinc-400: #475569;
-  --color-zinc-500: #5b6779;
-  --color-zinc-600: #64748b;
-  --color-zinc-700: #a3b1c4;
-  --color-zinc-800: #dbe3ee;
-  --color-zinc-900: #eef2f7;
+  /* Escala zinc invertida para que todos los tonos de texto cumplan AA (4.5:1)
+     sobre blanco y sobre el fondo base. */
+  --color-zinc-100: #0b1324;
+  --color-zinc-200: #1b283f;
+  --color-zinc-300: #304058;
+  --color-zinc-400: #465770;
+  --color-zinc-500: #57677e;
+  --color-zinc-600: #63738a;
+  --color-zinc-700: #a0b0c6;
+  --color-zinc-800: #d6e0ec;
+  --color-zinc-900: #edf2f8;
 
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 11px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
 
-  /* Las curvas nativas de CSS son demasiado suaves; estas tienen intención. */
+  /* Curvas de intención (Emil Kowalski): salida firme y aterrizaje sereno. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Variables que no son colores de Tailwind pero cambian con el tema. */
+/* Variables dependientes del tema que no son tokens de color de Tailwind. */
 :root {
-  --flicker-rgb: 37, 99, 235;
-  --viewport-bg: #eef2f7;
-  --viewport-line: rgb(30 58 95 / 0.06);
-  --heading-from: #0f172a;
-  --heading-to: #1e3a5f;
+  --flicker-rgb: 29, 91, 214;
+  --viewport-bg: #ebf0f6;
+  --viewport-line: rgb(23 54 93 / 0.065);
+  --heading-from: #0b1324;
+  --heading-to: #1e3e6a;
+  --hero-halo: radial-gradient(
+    closest-side,
+    rgb(29 91 214 / 0.12),
+    rgb(5 122 85 / 0.055) 55%,
+    transparent
+  );
   --card-shadow:
-    0 1px 2px rgb(15 23 42 / 0.04),
-    0 12px 32px -16px rgb(15 23 42 / 0.16);
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 2px rgb(11 19 36 / 0.045),
+    0 14px 34px -18px rgb(11 19 36 / 0.15);
+  --card-shadow-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 2px 6px rgb(11 19 36 / 0.06),
+    0 20px 44px -18px rgb(29 91 214 / 0.18);
+  --nav-shadow: 0 8px 28px -18px rgb(11 19 36 / 0.18);
 }
 
-/* Modo oscuro: la paleta azul noche original. Se redefinen los mismos tokens
-   que usan los componentes, así nada en JSX depende del tema. Los tonos
-   -700 (íconos y métricas, oscuros para fondo claro) vuelven a sus
-   equivalentes -300, legibles sobre fondo oscuro. */
+/* Modo oscuro: azul noche de microscopía de fluorescencia. Los acentos cian y
+   esmeralda brillan con nitidez sobre superficies profundas de alto contraste. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-ink: #05080f;
-  --color-surface: #0a111d;
-  --color-fg: #e8f0fa;
-  --color-line: rgb(140 180 255 / 0.12);
-  --color-accent: #3ccfff;
-  --color-accent-2: #7aa2ff;
-  --color-accent-3: #5ef08f;
-  --color-zinc-100: #e8f0fa;
-  --color-zinc-200: #cfdbea;
-  --color-zinc-300: #aebdd1;
-  --color-zinc-400: #8b9bb2;
-  --color-zinc-500: #7a8aa1;
-  --color-zinc-600: #6b7b92;
-  --color-zinc-700: #2e3b50;
-  --color-zinc-800: #1b2537;
-  --color-zinc-900: #0f1624;
+  --color-ink: #060a12;
+  --color-surface: #0c1322;
+  --color-surface-2: #09101c;
+  --color-fg: #edf3fc;
+  --color-line: rgb(148 186 255 / 0.13);
+  --color-accent: #38d2ff;
+  --color-accent-2: #82aaff;
+  --color-accent-3: #4ef08e;
+  --color-zinc-100: #edf3fc;
+  --color-zinc-200: #d1def0;
+  --color-zinc-300: #b2c2d8;
+  --color-zinc-400: #8fa1ba;
+  --color-zinc-500: #7c8ea8;
+  --color-zinc-600: #6b7d97;
+  --color-zinc-700: #2b3950;
+  --color-zinc-800: #192438;
+  --color-zinc-900: #0e1626;
   --color-sky-700: #7dd3fc;
   --color-rose-700: #fda4af;
   --color-violet-700: #c4b5fd;
@@ -85,20 +96,38 @@
   --color-amber-800: #fde68a;
   --color-emerald-700: #6ee7b7;
   --color-lime-700: #bef264;
-  --flicker-rgb: 60, 207, 255;
-  --viewport-bg: #03060b;
-  --viewport-line: rgb(120 170 255 / 0.05);
+  --flicker-rgb: 56, 210, 255;
+  --viewport-bg: #030710;
+  --viewport-line: rgb(120 170 255 / 0.055);
   --heading-from: #f4f8ff;
-  --heading-to: #8ea3bd;
+  --heading-to: #8ea5c4;
+  --hero-halo: radial-gradient(
+    closest-side,
+    rgb(56 210 255 / 0.14),
+    rgb(78 240 142 / 0.065) 55%,
+    transparent
+  );
   --card-shadow:
-    0 0 0 1px rgb(140 180 255 / 0.04),
-    0 16px 40px -20px rgb(0 0 0 / 0.7);
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 0 1px rgb(148 186 255 / 0.04),
+    0 18px 44px -20px rgb(0 0 0 / 0.78);
+  --card-shadow-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 1px rgb(56 210 255 / 0.12),
+    0 22px 48px -20px rgb(0 0 0 / 0.88);
+  --nav-shadow: 0 10px 30px -16px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
   }
 
   body {
@@ -110,11 +139,12 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
   }
 
   ::selection {
-    background: rgb(37 99 235 / 0.18);
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
     color: var(--color-fg);
   }
 
@@ -124,11 +154,12 @@
     border-radius: 6px;
   }
 
-  /* Evita el retardo de 300 ms por doble toque en móvil. */
+  /* Evita el retardo de 300 ms por doble toque y el destello gris en móvil. */
   button,
   a,
   [role="button"] {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* El scroll dentro de un modal no arrastra la página de fondo. */
@@ -137,8 +168,8 @@
   }
 }
 
-/* Respuesta inmediata al pulsar: la interfaz confirma que escuchó. */
-button:active,
+/* Respuesta táctil inmediata al pulsar (nunca en botones deshabilitados). */
+button:not(:disabled):active,
 a:active {
   transform: scale(0.97);
 }
@@ -151,10 +182,10 @@ p a:active {
 /* Papel milimetrado: retícula fina cada 14 px y mayor cada 70 px. */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgb(30 58 95 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(30 58 95 / 0.07) 1px, transparent 1px),
-    linear-gradient(to right, rgb(30 58 95 / 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(30 58 95 / 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--viewport-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--viewport-line) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--color-fg) 2.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-fg) 2.5%, transparent) 1px, transparent 1px);
   background-size:
     70px 70px,
     70px 70px,
@@ -162,8 +193,14 @@ p a:active {
     14px 14px;
 }
 
+/* Franja tonal alterna para dar ritmo arquitectónico a la página. */
+@utility section-band {
+  border-block: 1px solid var(--color-line);
+  background-color: var(--color-surface-2);
+}
+
 @utility text-gradient {
-  background-image: linear-gradient(180deg, var(--heading-from) 30%, var(--heading-to) 100%);
+  background-image: linear-gradient(180deg, var(--heading-from) 24%, var(--heading-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -173,17 +210,46 @@ p a:active {
 @utility spectrum-line {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-accent) 20%, var(--color-accent-3) 80%, transparent);
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
-/* Tarjeta principal: en el tema claro la jerarquía la da una sombra suave en
-   capas (contacto + ambiente), no marcas decorativas. */
+/* Tarjeta principal con relieve especular superior y sombra multicapa. */
 @utility hud {
   position: relative;
   box-shadow: var(--card-shadow);
 }
 
-/* Fondo del visor de carteles: retícula de mesa de luz. */
+/* Marco óptico de instrumento reservado al retrato principal del Hero:
+   cuatro esquinas de calibración sutiles que anclan la identidad visual. */
+@utility instrument-frame {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    border-radius: 14px;
+  }
+  &::before {
+    background:
+      linear-gradient(to right, var(--color-accent) 12px, transparent 12px) top left / 14px 1.5px no-repeat,
+      linear-gradient(to bottom, var(--color-accent) 12px, transparent 12px) top left / 1.5px 14px no-repeat,
+      linear-gradient(to left, var(--color-accent-3) 12px, transparent 12px) bottom right / 14px 1.5px no-repeat,
+      linear-gradient(to top, var(--color-accent-3) 12px, transparent 12px) bottom right / 1.5px 14px no-repeat;
+    opacity: 0.75;
+  }
+  &::after {
+    background:
+      linear-gradient(to left, var(--color-line) 12px, transparent 12px) top right / 14px 1.5px no-repeat,
+      linear-gradient(to bottom, var(--color-line) 12px, transparent 12px) top right / 1.5px 14px no-repeat,
+      linear-gradient(to right, var(--color-line) 12px, transparent 12px) bottom left / 14px 1.5px no-repeat,
+      linear-gradient(to top, var(--color-line) 12px, transparent 12px) bottom left / 1.5px 14px no-repeat;
+    opacity: 0.9;
+  }
+}
+
+/* Fondo del visor de carteles y proteína: retícula de mesa de luz. */
 @utility viewport {
   border-radius: var(--radius-md);
   background-color: var(--viewport-bg);
@@ -193,10 +259,11 @@ p a:active {
   background-size: 24px 24px;
 }
 
-/* Etiqueta de sección: ruta en minúsculas, no un rótulo en mayúsculas. */
+/* Etiqueta de sección: ruta monoespaciada discreta con acento limpio. */
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
+  letter-spacing: 0.01em;
   color: var(--color-zinc-500);
 }
 
@@ -204,8 +271,8 @@ p a:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.375rem;
+  height: 2.375rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-line);
   background: var(--color-surface);
@@ -213,10 +280,12 @@ p a:active {
   transition-property: color, background-color, border-color, opacity, transform;
   transition-duration: 160ms;
   transition-timing-function: var(--ease-out);
-  &:hover:not(:disabled) {
-    color: var(--color-zinc-100);
-    border-color: rgb(37 99 235 / 0.4);
-    background: rgb(37 99 235 / 0.06);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      color: var(--color-zinc-100);
+      border-color: color-mix(in srgb, var(--color-accent) 46%, transparent);
+      background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
+    }
   }
   &:disabled {
     opacity: 0.35;
@@ -224,9 +293,8 @@ p a:active {
   }
 }
 
-/* Borde con brillo que sigue al cursor (MagicCard). El gradiente se recorta
-   al anillo de 1 px con una máscara, así nunca tapa el contenido. Solo existe
-   con puntero fino: en táctil no hay hover que seguir. */
+/* Borde con brillo espectral que sigue al cursor (MagicCard), adaptado tanto
+   al tema claro como al oscuro mediante color-mix. Solo en puntero fino. */
 @utility magic-card {
   position: relative;
   &::before {
@@ -237,10 +305,10 @@ p a:active {
     padding: 1px;
     pointer-events: none;
     background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(37 99 235 / 0.55),
-      rgb(4 120 87 / 0.25) 40%,
-      transparent 70%
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--color-accent) 62%, transparent),
+      color-mix(in srgb, var(--color-accent-3) 34%, transparent) 42%,
+      transparent 72%
     );
     mask:
       linear-gradient(#000 0 0) content-box exclude,
@@ -249,58 +317,57 @@ p a:active {
     transition: opacity 200ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: var(--card-shadow-hover);
+    }
     &:hover::before {
       opacity: 1;
     }
   }
 }
 
-/* Transición estándar de los controles. Sustituye a `transition-colors` porque
-   además incluye `transform`, necesario para que el hundido del :active se anime.
-   Vive en la capa de utilidades, así que cualquier utilidad más específica
-   (los puntos del carrusel, por ejemplo) la puede sobrescribir. */
+/* Transición estándar de controles: propiedades explícitas (nunca `all`). */
 @utility transition-ui {
-  transition-property: color, background-color, border-color, opacity, transform;
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
   transition-duration: 160ms;
   transition-timing-function: var(--ease-out);
 }
 
-/* En táctil, un toque dispara :hover y deja el estado pegado. El movimiento
-   de hover solo tiene sentido con un puntero fino de verdad. */
+/* En táctil, un toque dispara :hover y deja el estado pegado. */
 @custom-variant can-hover (@media (hover: hover) and (pointer: fine));
 
-/* Entradas con @starting-style: transiciones, no keyframes, para que se puedan
-   interrumpir y reorientar a mitad de camino. Al cambiar de diapositiva o de
-   filtro rápido, una keyframe reiniciaría desde cero. */
-
-/* Diapositiva del carrusel: se repite decenas de veces por visita, así que
-   el movimiento es mínimo y corto. */
+/* Entradas interrumpibles con @starting-style y sutil desenfoque óptico (2 px)
+   para fundir el cambio de texto sin doble exposición. */
 @utility slide-enter {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
   transition:
-    opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    filter 220ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
+    filter: blur(2px);
   }
 }
 
-/* Contenido de la rejilla al cambiar de filtro: solo opacidad, sin escalonado.
-   Con 35 tarjetas, un stagger de 50 ms tardaría 1.75 s en terminar. */
 @utility grid-enter {
   opacity: 1;
-  transition: opacity 180ms var(--ease-out);
+  filter: blur(0);
+  transition:
+    opacity 190ms var(--ease-out),
+    filter 190ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
+    filter: blur(1.5px);
   }
 }
 
-/* Modal: el fondo atenúa y el panel entra desde scale(0.96).
-   Nunca desde scale(0): nada en el mundo real aparece de la nada. */
+/* Modal: entrada firme desde scale(0.96), nunca desde scale(0). */
 @utility modal-backdrop {
   opacity: 1;
   transition: opacity 220ms var(--ease-out);
@@ -323,17 +390,14 @@ p a:active {
   }
 }
 
-/* Cambio de imagen en los carruseles: una cortina diagonal descubre la imagen
-   nueva sobre la anterior mientras se asienta desde un leve acercamiento.
-   Solo clip-path, transform y opacity (compuestos por GPU). `swap-next`
-   descubre de derecha a izquierda (avanzar) y `swap-prev` al revés. */
+/* Cambio de figura en Proyectos: cortina diagonal ágil y precisa (480 ms). */
 @keyframes swap-next {
   from {
-    opacity: 0.35;
+    opacity: 0.4;
     clip-path: polygon(100% 0, 100% 0, 100% 100%, 112% 100%);
-    transform: scale(1.06);
+    transform: scale(1.03);
   }
-  60% {
+  55% {
     opacity: 1;
   }
   to {
@@ -345,11 +409,11 @@ p a:active {
 
 @keyframes swap-prev {
   from {
-    opacity: 0.35;
+    opacity: 0.4;
     clip-path: polygon(-12% 0, 0 0, 0 100%, 0 100%);
-    transform: scale(1.06);
+    transform: scale(1.03);
   }
-  60% {
+  55% {
     opacity: 1;
   }
   to {
@@ -359,8 +423,6 @@ p a:active {
   }
 }
 
-/* La imagen anterior se desvanece mientras la nueva entra: nunca se queda de
-   fondo. `forwards` la deja invisible al terminar. */
 @keyframes swap-out {
   from {
     opacity: 1;
@@ -368,26 +430,24 @@ p a:active {
   }
   to {
     opacity: 0;
-    transform: scale(0.97);
+    transform: scale(0.975);
   }
 }
 
 @utility swap-out {
-  animation: swap-out 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: swap-out 360ms var(--ease-soft) forwards;
 }
 
 @utility swap-next {
-  animation: swap-next 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: swap-next 480ms var(--ease-soft) both;
 }
 
 @utility swap-prev {
-  animation: swap-prev 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: swap-prev 480ms var(--ease-soft) both;
 }
 
-/* Deslizamiento homogéneo: la pieza saliente y la entrante se mueven juntas,
-   a la misma velocidad y con una curva simétrica (arranca y frena suave),
-   como un carrete. Solo transform. Vertical para carteles, horizontal para
-   fotos y el carrusel de «Sobre mí». `both` deja cada pieza en su sitio final. */
+/* Deslizamiento sincronizado para carruseles: ágil (420–460 ms) con salida
+   rápida y asentamiento limpio, solo en transform compuesto por GPU. */
 @keyframes slide-in-up {
   from {
     transform: translateY(100%);
@@ -454,58 +514,60 @@ p a:active {
 }
 
 @utility slide-in-up {
-  animation: slide-in-up 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-in-up 460ms var(--ease-soft) both;
 }
 @utility slide-out-up {
-  animation: slide-out-up 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-out-up 460ms var(--ease-soft) both;
 }
 @utility slide-in-down {
-  animation: slide-in-down 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-in-down 460ms var(--ease-soft) both;
 }
 @utility slide-out-down {
-  animation: slide-out-down 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-out-down 460ms var(--ease-soft) both;
 }
 @utility slide-in-left {
-  animation: slide-in-left 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-in-left 420ms var(--ease-soft) both;
 }
 @utility slide-out-left {
-  animation: slide-out-left 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-out-left 420ms var(--ease-soft) both;
 }
 @utility slide-in-right {
-  animation: slide-in-right 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-in-right 420ms var(--ease-soft) both;
 }
 @utility slide-out-right {
-  animation: slide-out-right 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: slide-out-right 420ms var(--ease-soft) both;
 }
 
-/* Certificados: fundido con profundidad. El saliente se aleja (se encoge y
-   se desvanece) mientras el entrante se acerca hasta su tamaño. Ambos a la
-   vez, con la misma curva simétrica: homogéneo, pero distinto del deslizar. */
+/* Certificados: fundido con profundidad sutil y máscara óptica de 2 px. */
 @keyframes cert-in {
   from {
     opacity: 0;
-    transform: scale(1.08);
+    transform: scale(1.03);
+    filter: blur(2px);
   }
   to {
     opacity: 1;
     transform: scale(1);
+    filter: blur(0);
   }
 }
 @keyframes cert-out {
   from {
     opacity: 1;
     transform: scale(1);
+    filter: blur(0);
   }
   to {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.96);
+    filter: blur(2px);
   }
 }
 @utility cert-in {
-  animation: cert-in 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: cert-in 460ms var(--ease-soft) both;
 }
 @utility cert-out {
-  animation: cert-out 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: cert-out 460ms var(--ease-soft) both;
 }
 
 @keyframes autoplay-progress {
@@ -517,8 +579,7 @@ p a:active {
   }
 }
 
-/* Salida de los modales (ver useExitClose): más corta que la entrada y con la
-   misma curva. Vive fuera de las capas para ganarle a las utilidades. */
+/* Salida de los modales (ver useExitClose): más corta que la entrada. */
 .modal-backdrop[data-closing] {
   opacity: 0;
   pointer-events: none;
@@ -533,9 +594,8 @@ p a:active {
     transform 160ms var(--ease-out);
 }
 
-/* Movimiento reducido significa menos movimiento, no ninguno: se conservan
-   las transiciones de opacidad y color, que ayudan a entender los cambios,
-   y se elimina el desplazamiento y el escalado. */
+/* Movimiento reducido: se conservan transiciones de opacidad y color; se
+   eliminan desplazamientos, escalados y desenfoques. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -545,6 +605,12 @@ p a:active {
     transition-property: opacity, color, background-color, border-color !important;
     transition-duration: 150ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .slide-enter,
+  .grid-enter {
+    filter: none !important;
+    transform: none !important;
   }
 
   button:active,

@@ -99,28 +99,27 @@ export default function TechStack() {
       mm.add(MEDIA.motion, () => {
         const tl = gsap.timeline({
           defaults: { ease: EASE.out },
-          scrollTrigger: { trigger: '[data-stack="rail-wrap"]', start: 'top 78%', once: true },
+          scrollTrigger: { trigger: '[data-stack="rail-wrap"]', start: 'clamp(top 82%)', once: true },
         })
         tl.fromTo(
           '[data-stack="rail"]',
           { clipPath: 'inset(0% 100% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.reveal, ease: EASE.inOut },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.reveal, ease: EASE.inOut, clearProps: 'clipPath' },
         )
           .fromTo(
             '[data-stack="stage"]',
-            { y: 18, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: DUR.enter, stagger: 0.11 },
+            { y: 16, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: DUR.enter, stagger: 0.08, clearProps: 'transform' },
             0.08,
           )
-
       })
     },
     { scope: root },
   )
 
   return (
-    <section ref={root} id="stack" className="border-y border-line bg-surface/40">
-      <div className="mx-auto max-w-6xl 2xl:max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 md:py-20">
+    <section ref={root} id="stack" className="section-band scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20 2xl:max-w-7xl">
         <header data-reveal className="mb-12 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <p className="eyebrow">
@@ -138,60 +137,60 @@ export default function TechStack() {
 
         {/* Riel: en escritorio, una línea espectral une las cuatro etapas. */}
         <div className="relative" data-stack="rail-wrap">
-        <div aria-hidden="true" data-stack="rail" className="spectrum-line absolute top-[22px] right-6 left-6 hidden lg:block" />
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {STAGES.map(({ id, icon: Icon, tone, title, question, tools, usedIn }, index) => (
-            <li key={id} data-stack="stage" className="relative flex flex-col">
-              <div className="flex items-center gap-3">
-                <span className="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-lg border border-line bg-ink">
-                  <Icon className={`size-5 ${tone}`} aria-hidden="true" />
-                </span>
-                <span className="font-mono text-xs text-zinc-500 lg:hidden">Etapa {index + 1}</span>
-              </div>
-
-              <MagicCard className="hud mt-4 flex flex-1 flex-col rounded-xl border border-line bg-ink/60 p-5">
-                <p className="font-mono text-[11px] text-zinc-500">
-                  <span className={tone}>{String(index + 1).padStart(2, '0')}</span> / 04
-                </p>
-                <h3 className="mt-2 text-lg font-semibold text-zinc-100">{title}</h3>
-                <p className="mt-1 text-sm text-pretty text-zinc-400">{question}</p>
-
-                <dl className="mt-5 space-y-2.5 border-t border-line pt-4">
-                  {tools.map((tool) => (
-                    <div key={tool.name} className="flex flex-col">
-                      <dt className="font-mono text-[13px] text-zinc-100">{tool.name}</dt>
-                      <dd className="text-[12px] leading-snug text-zinc-500">{tool.note}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="mt-auto pt-5">
-                  <p className="text-[11px] text-zinc-500">Usado en</p>
-                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                    {usedIn.map((item) => (
-                      <li key={item.label}>
-                        <a
-                          href={item.href}
-                          className="inline-block rounded-md border border-line px-2 py-0.5 text-[11px] text-zinc-300 transition-ui hover:border-accent/40 hover:text-zinc-100"
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+          <div aria-hidden="true" data-stack="rail" className="spectrum-line absolute top-[22px] right-6 left-6 hidden lg:block" />
+          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {STAGES.map(({ id, icon: Icon, tone, title, question, tools, usedIn }, index) => (
+              <li key={id} data-stack="stage" className="relative flex flex-col">
+                <div className="flex items-center gap-3">
+                  <span className="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface shadow-xs ring-4 ring-surface-2">
+                    <Icon className={`size-5 ${tone}`} aria-hidden="true" />
+                  </span>
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums lg:hidden">Etapa {index + 1}</span>
                 </div>
-              </MagicCard>
-            </li>
-          ))}
-        </ol>
+
+                <MagicCard className="hud mt-4 flex flex-1 flex-col rounded-2xl border border-line bg-surface p-5 transition-ui can-hover:hover:border-accent/30">
+                  <p className="font-mono text-[11px] text-zinc-500 tabular-nums">
+                    <span className={`font-medium ${tone}`}>{String(index + 1).padStart(2, '0')}</span> / 04
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold text-zinc-100">{title}</h3>
+                  <p className="mt-1 text-sm text-pretty text-zinc-400">{question}</p>
+
+                  <dl className="mt-5 space-y-2.5 border-t border-line pt-4">
+                    {tools.map((tool) => (
+                      <div key={tool.name} className="flex flex-col">
+                        <dt className="font-mono text-[13px] font-medium text-zinc-100">{tool.name}</dt>
+                        <dd className="text-[12px] leading-snug text-zinc-500">{tool.note}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="mt-auto pt-5">
+                    <p className="text-[11px] text-zinc-500">Usado en</p>
+                    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      {usedIn.map((item) => (
+                        <li key={item.label}>
+                          <a
+                            href={item.href}
+                            className="inline-block rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] text-zinc-300 transition-ui can-hover:hover:border-accent/45 can-hover:hover:text-zinc-100"
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </MagicCard>
+              </li>
+            ))}
+          </ol>
         </div>
 
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {BASE.map(({ icon: Icon, label, value }) => (
-            <li key={label} data-reveal className="flex items-center gap-3 rounded-lg border border-line bg-ink/40 px-4 py-3">
-              <Icon className="size-4 shrink-0 text-zinc-500" aria-hidden="true" />
+            <li key={label} data-reveal className="hud flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3.5">
+              <Icon className="size-4 shrink-0 text-accent" aria-hidden="true" />
               <span className="font-mono text-[11px] text-zinc-500">{label}</span>
-              <span className="text-sm text-zinc-200">{value}</span>
+              <span className="text-sm font-medium text-zinc-200">{value}</span>
             </li>
           ))}
         </ul>

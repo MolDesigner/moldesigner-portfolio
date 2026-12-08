@@ -17,7 +17,7 @@ export const PHOTOS = [
     "date": "2024-06-05",
     "width": 1600,
     "height": 1200,
-    "caption": "Con el profesor Nivon, después de la evaluación del proyecto final de la materia de Tecnología Farmaceútica"
+    "caption": "Con el profesor Nivon, después de la evaluación del proyecto final de la materia de Tecnología Farmacéutica"
   },
   {
     "src": "/images/galeria/comunidad/2024/2024-06-10-companeros.webp",
@@ -62,7 +62,7 @@ export const PHOTOS = [
     "date": "2026-03-12",
     "width": 539,
     "height": 959,
-    "caption": "Con mi compañera de tesis Betty mientras redactabamos y revisabamos resultados"
+    "caption": "Con mi compañera de tesis Betty mientras redactábamos y revisábamos resultados"
   },
   {
     "src": "/images/galeria/congresos/2023/2023-10-12-monterrey.webp",
@@ -80,7 +80,7 @@ export const PHOTOS = [
     "date": "2023-10-13",
     "width": 1197,
     "height": 1600,
-    "caption": "Durtante la preswentación del carteles con el proyecto de la fluoresceína en la XVIII Reunión de la AMQO, a un lado me acompañaba mi compañera del proyecto Beatriz Franco"
+    "caption": "Durante la presentación de carteles con el proyecto de la fluoresceína en la XVIII Reunión de la AMQO, a un lado me acompañaba mi compañera del proyecto Beatriz Franco"
   },
   {
     "src": "/images/galeria/congresos/2023/2023-11-16-muestra-carteles.webp",
@@ -89,7 +89,7 @@ export const PHOTOS = [
     "date": "2023-11-16",
     "width": 1080,
     "height": 1080,
-    "caption": "Muestra de carteles del laboratorio de parasitología, durtante la semana cultural de la Facultad de Química UAQ"
+    "caption": "Muestra de carteles del laboratorio de parasitología, durante la semana cultural de la Facultad de Química UAQ"
   },
   {
     "src": "/images/galeria/congresos/2024/2024-08-28-amqo-tepic.webp",
@@ -152,7 +152,7 @@ export const PHOTOS = [
     "date": "2025-06-18",
     "width": 1200,
     "height": 1600,
-    "caption": "Ciudad Universitaria FAcultad de química UNAM, durante el XI Simposio de Tendencias actuales en la búsqueda y desarrollo de fármacos con mis amigos Betty y Farid"
+    "caption": "Ciudad Universitaria Facultad de Química UNAM, durante el XI Simposio de Tendencias actuales en la búsqueda y desarrollo de fármacos con mis amigos Betty y Farid"
   },
   {
     "src": "/images/galeria/congresos/2025/2025-06-19-cartel-43-unam.webp",
@@ -170,7 +170,7 @@ export const PHOTOS = [
     "date": "2025-11-20",
     "width": 1279,
     "height": 959,
-    "caption": "Ponencia sobre MRP4 enfocado en la búsqueda de productos naturales durante 13vo Encuentro de jóvenes investigadores e invesitgadoras"
+    "caption": "Ponencia sobre MRP4 enfocado en la búsqueda de productos naturales durante 13vo Encuentro de jóvenes investigadores e investigadoras"
   },
   {
     "src": "/images/galeria/congresos/2025/2025-11-20-cartel-44-jovenes-investigadores.webp",
@@ -179,7 +179,7 @@ export const PHOTOS = [
     "date": "2025-11-20",
     "width": 719,
     "height": 959,
-    "caption": "Cartel 44 enfocado en reposicionamiento de fármacos para MRP4 durante el 13vo Encuentro de jóvenes investigadores e invesitgadoras"
+    "caption": "Cartel 44 enfocado en reposicionamiento de fármacos para MRP4 durante el 13vo Encuentro de jóvenes investigadores e investigadoras"
   },
   {
     "src": "/images/galeria/congresos/2026/2026-11-23-cartel-47-jovenes-investigadores.webp",
@@ -251,7 +251,7 @@ export const PHOTOS = [
     "date": "2024-03-01",
     "width": 1280,
     "height": 575,
-    "caption": "Laboratorio de bioquímica molecular, aprendiendo a realizar una electroforésis SDS page para separación de proteínas en una muestra de sangre"
+    "caption": "Laboratorio de bioquímica molecular, aprendiendo a realizar una electroforesis SDS-PAGE para separación de proteínas en una muestra de sangre"
   },
   {
     "src": "/images/galeria/laboratorio/2024/2024-11-04-companera.webp",
@@ -278,7 +278,7 @@ export const PHOTOS = [
     "date": "2023-11-16",
     "width": 913,
     "height": 913,
-    "caption": "Entrega de reconocimientosa los mejores promedios del semestre en Facultad de Química en 2023, con mis amigas Betty y Aide, así como la maestra Alma Delia a quien admiro mucho"
+    "caption": "Entrega de reconocimientos a los mejores promedios del semestre en Facultad de Química en 2023, con mis amigas Betty y Aide, así como la maestra Alma Delia a quien admiro mucho"
   },
   {
     "src": "/images/galeria/reconocimientos/2024/2024-10-02-semana-cultural-reconocimiento.webp",
@@ -287,7 +287,7 @@ export const PHOTOS = [
     "date": "2024-10-02",
     "width": 1600,
     "height": 1200,
-    "caption": "Reconocimiento en la Semana Cultural 2024, con mis amigas Betty y Dení, así como la Dra. Alcocer quien estímo mucho"
+    "caption": "Reconocimiento en la Semana Cultural 2024, con mis amigas Betty y Dení, así como la Dra. Alcocer quien estimo mucho"
   },
   {
     "src": "/images/galeria/reconocimientos/2025/2025-02-02-graduacion-qfb.webp",
@@ -296,7 +296,7 @@ export const PHOTOS = [
     "date": "2025-02-02",
     "width": 1200,
     "height": 1600,
-    "caption": "Durante la foto de graduación en la antigüa estación del metro"
+    "caption": "Durante la foto de graduación en la antigua estación del metro"
   },
   {
     "src": "/images/galeria/reconocimientos/2025/2025-05-26-egresados-generacion-2025.webp",
@@ -323,7 +323,7 @@ export const PHOTOS = [
     "date": "2025-06-06",
     "width": 1600,
     "height": 1200,
-    "caption": "Entrega de reconocimiento por parte de la ANFQUI para el mejor promedio de la generación de QFB, en conjunto con amigos del grupo DACSIF, entre ellos el Dr. Antonio Romo por quien siempre he sentido una profunda admiración"
+    "caption": "Entrega de reconocimiento por parte de la ANFEQUI para el mejor promedio de la generación de QFB, en conjunto con amigos del grupo DACSIF, entre ellos el Dr. Antonio Romo por quien siempre he sentido una profunda admiración"
   },
   {
     "src": "/images/galeria/reconocimientos/2026/2026-07-31-examen-profesional.webp",
@@ -341,6 +341,6 @@ export const PHOTOS = [
     "date": "2026-09-04",
     "width": 719,
     "height": 959,
-    "caption": "Reconocimiento CENEVAL para el Exámen de Egreso a la Licenciatura (EGEL), en donde se me condecoró por el desempeño sobresaliente posterior a la evaluación"
+    "caption": "Reconocimiento CENEVAL para el Examen de Egreso a la Licenciatura (EGEL), en donde se me condecoró por el desempeño sobresaliente posterior a la evaluación"
   }
 ]

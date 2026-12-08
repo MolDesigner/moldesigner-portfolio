@@ -20,11 +20,11 @@ const PROJECTS = [
       'Red neuronal de grafos (D-MPNN) multitarea entrenada con ensayos de PubChem BioAssay contra dianas de S. aureus para priorizar moléculas con potencial actividad antibiótica.',
     brief: {
       problema:
-        'Staphylococcus aureus se ha convertido en un problema de salud pública a nivel mundial debido a su resistencia a los antibióticos, manteniendose en la lista de bacterias prioritarias publicada por la OMS. Por otro lado los ensayos de HTS concentran apenas alrededor de 1 % de moléculas activas, puesto que encontrar candidatos a mano hoy en día es un proceso lento y costoso.',
+        'Staphylococcus aureus se ha convertido en un problema de salud pública a nivel mundial debido a su resistencia a los antibióticos, manteniéndose en la lista de bacterias prioritarias publicada por la OMS. Por otro lado los ensayos de HTS concentran apenas alrededor de 1 % de moléculas activas, puesto que encontrar candidatos a mano hoy en día es un proceso lento y costoso.',
       importancia:
-        'La resistencia a los antibióticos es una de las principales amenazas de salud pública. POr lo que emplear soluciones basadas en IA reduce la cantidad de moléculas que hay que sintetizar en el laboratorio y probar en modelos in vitro, reduciendo el espacio de búsqueda, lo que ahorra tiempo y reduce los costos.',
+        'La resistencia a los antibióticos es una de las principales amenazas de salud pública. Por lo que emplear soluciones basadas en IA reduce la cantidad de moléculas que hay que sintetizar en el laboratorio y probar en modelos in vitro, reduciendo el espacio de búsqueda, lo que ahorra tiempo y reduce los costos.',
       objetivo:
-        'Desarrollar un modelo D-MPNN multitarea que permita prioriar moleculas con potencial actividad contra S. aureus, aplicandolo al proceso de cribado virtual empleando quimiotecas como ZINC20, LANaPDB y COCONUT y utilizar XAI para explicar las predicciones con búsqueda de árbol de Monte Carlo, para lograr identificar scaffolds que permitan encontrar nuevas familias de antibióticos.',
+        'Desarrollar un modelo D-MPNN multitarea que permita priorizar moléculas con potencial actividad contra S. aureus, aplicándolo al proceso de cribado virtual empleando quimiotecas como ZINC20, LANaPDB y COCONUT y utilizar XAI para explicar las predicciones con búsqueda de árbol de Monte Carlo, para lograr identificar scaffolds que permitan encontrar nuevas familias de antibióticos.',
     },
     metrics: [
       { value: '3', label: 'dianas en multitarea' },
@@ -43,7 +43,7 @@ const PROJECTS = [
         pdf: `${DOC}/fundamento-dmpnn.pdf`,
         alt: 'Diagrama del paso de mensajes de la D-MPNN',
         caption:
-          'Fundamento de la arquitectira D-MPNN: el SMILES se convierte en un grafo molecular, los mensajes viajan por los enlaces dirigidos y se agregan en un embedding de la molécula que una red feed-forward usa para predecir la actividad en cada diana.',
+          'Fundamento de la arquitectura D-MPNN: el SMILES se convierte en un grafo molecular, los mensajes viajan por los enlaces dirigidos y se agregan en un embedding de la molécula que una red feed-forward usa para predecir la actividad en cada diana.',
       },
       {
         src: `${IMG}/antibacteriano/metodologia.jpg`,
@@ -62,10 +62,10 @@ const PROJECTS = [
     label: 'Visión por computadora · Maestría en IA',
     title: 'Clasificación de Células Sanguíneas Periféricas mediante Redes Neuronales Convolucionales',
     summary:
-      'CNN entrenada desde cero utilizando 31,489 imágenes de KU-Optofil PBC. La prpuesta incluye un modelo generalista de 10 clases y tres especialistas binarios para 3 tipos celulares díficiles.',
+      'CNN entrenada desde cero utilizando 31,489 imágenes de KU-Optofil PBC. La propuesta incluye un modelo generalista de 10 clases y tres especialistas binarios para 3 tipos celulares difíciles.',
     brief: {
       problema:
-        'La clasificación de células sanguíneas se realiza revisando cientos de células al microscopio, se trata de un proceso lento, costoso y con variabilidad entre observadores, sobre todo en células de la misma linea pero diferentes etapas de maduración o función. Los analizadores automáticos básicos pasan por alto detalles morfológicos que son importantes en ciertas patologías como anemia o leucemias.',
+        'La clasificación de células sanguíneas se realiza revisando cientos de células al microscopio, se trata de un proceso lento, costoso y con variabilidad entre observadores, sobre todo en células de la misma línea pero diferentes etapas de maduración o función. Los analizadores automáticos básicos pasan por alto detalles morfológicos que son importantes en ciertas patologías como anemia o leucemias.',
       importancia:
         'Las proporciones de cada tipo celular son indicadores tempranos de infecciones, alergias y leucemias. Un error o un retraso en este conteo puede llevar a un diagnóstico o tratamiento equivocado.',
       objetivo: 'Desarrollar un clasificador automático de 13 tipos de células sanguíneas periféricas entrenado y con una arquitectura diseñada desde cero.',
@@ -109,7 +109,7 @@ const PROJECTS = [
       'CNN binaria programada desde cero sobre Camelyon17-WILDS que se evalúa en dos hospitales que nunca vio durante el entrenamiento.',
     brief: {
       problema:
-        'Para detectar metástasis de cáncer de mama se revisa el ganglio centinela teñido con tinción H&E. La lámina es enorme y cerca del 95 % del tejido es normal. La tinción y el escáner varian entre hospitales, añadiendo errores y dificultad, pues un modelo puede fallar en hospitales no vistos.',
+        'Para detectar metástasis de cáncer de mama se revisa el ganglio centinela teñido con tinción H&E. La lámina es enorme y cerca del 95 % del tejido es normal. La tinción y el escáner varían entre hospitales, añadiendo errores y dificultad, pues un modelo puede fallar en hospitales no vistos.',
       importancia:
         'Con tiempo limitado, la sensibilidad del patólogo baja a un AUC de 0.884 (Bejnordi et al., 2017). Una herramienta que priorice las regiones sospechosas reduce el tiempo de análisis, además al integrar XAI orienta la explicabilidad.',
       objetivo:
@@ -169,7 +169,7 @@ const PROJECTS = [
       'Redes LSTM entrenadas con 1.56 millones de moléculas de la base de datos de MOSES que escriben moléculas nuevas, válidas y con propiedades de fármaco.',
     brief: {
       problema:
-        'Se estima que existen entre 10²³ y 10⁶⁰ moléculas posibles con tamaño de fármaco (incluso mas), pero los catálogos más grandes apenas reúnen 10⁶–10⁸ compuestos. Explorar ese espacio por fuerza bruta es practicamente imposible.',
+        'Se estima que existen entre 10²³ y 10⁶⁰ moléculas posibles con tamaño de fármaco (incluso más), pero los catálogos más grandes apenas reúnen 10⁶–10⁸ compuestos. Explorar ese espacio por fuerza bruta es prácticamente imposible.',
       importancia:
         'Llevar un fármaco al mercado toma más de una década, cuesta unos 2,600 millones de dólares y solo cerca del 10 % lo logra. Generar candidatos nuevos y válidos acelera la búsqueda.',
       objetivo:
@@ -295,6 +295,15 @@ const PROJECTS = [
   },
 ]
 
+const ACCENT_BAR = {
+  sky: 'from-sky-500/70 via-sky-400/30 to-transparent',
+  rose: 'from-rose-500/70 via-rose-400/30 to-transparent',
+  violet: 'from-violet-500/70 via-violet-400/30 to-transparent',
+  amber: 'from-amber-500/70 via-amber-400/30 to-transparent',
+  emerald: 'from-emerald-500/70 via-emerald-400/30 to-transparent',
+  lime: 'from-lime-500/70 via-lime-400/30 to-transparent',
+}
+
 const BRIEF_TABS = [
   ['problema', 'Problema'],
   ['importancia', 'Importancia'],
@@ -325,8 +334,8 @@ function Brief({ id, brief, tone }) {
               aria-selected={selected}
               aria-controls={`${id}-panel`}
               onClick={() => setActive(key)}
-              className={`-mb-px shrink-0 border-b px-2 pb-2 text-[12px] transition-ui ${
-                selected ? `border-current ${tone}` : 'border-transparent text-zinc-500 hover:text-zinc-300'
+              className={`-mb-px shrink-0 border-b-2 px-2.5 pb-2 text-[12px] font-medium transition-ui ${
+                selected ? `border-current ${tone}` : 'border-transparent text-zinc-500 can-hover:hover:text-zinc-200'
               }`}
             >
               {text}
@@ -339,7 +348,7 @@ function Brief({ id, brief, tone }) {
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${active}`}
-        className="grid-enter mt-3 h-[6lh] overflow-y-auto pr-1 text-sm leading-relaxed text-pretty text-zinc-300 [scrollbar-width:thin]"
+        className="slide-enter mt-3 h-[6lh] overflow-y-auto pr-1 text-sm leading-relaxed text-pretty text-zinc-300 [scrollbar-width:thin]"
       >
         {brief[active]}
       </p>
@@ -349,7 +358,7 @@ function Brief({ id, brief, tone }) {
 
 const PdfBadge = ({ className = '' }) => (
   <span
-    className={`flex items-center gap-1 rounded-sm bg-ink/85 px-1.5 py-0.5 font-mono text-[9px] leading-none text-zinc-100 ${className}`}
+    className={`flex items-center gap-1 rounded-sm bg-ink/90 px-1.5 py-0.5 font-mono text-[9px] leading-none text-zinc-100 ${className}`}
   >
     <FileText className="size-2.5" aria-hidden="true" />
     PDF
@@ -357,11 +366,10 @@ const PdfBadge = ({ className = '' }) => (
 )
 
 /* `direction`: 1 si se avanzó, −1 si se retrocedió, 0 en la carga inicial.
-   El marco de la tarjeta nunca se mueve; solo entran sus dos columnas desde
-   el lado de la flecha pulsada. En la carga inicial, las métricas aparecen
-   escalonadas la primera vez que la tarjeta entra en pantalla. */
-function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSelectFig, ghost = false }) {
-  const { id, period, label, title, summary, brief, metrics, tags, icon: Icon, tone, link, publication, figures, figureNote, model } = project
+   En la carga inicial, las métricas aparecen escalonadas la primera vez que
+   la tarjeta entra en pantalla. */
+function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSelectFig, onClearUnder, ghost = false }) {
+  const { id, period, label, title, summary, brief, metrics, tags, icon: Icon, tone, accent, link, publication, figures, figureNote, model } = project
   const figure = figures[figIndex] ?? figures[0]
   const under = underIndex != null && underIndex !== figIndex ? figures[underIndex] : null
   const root = useRef(null)
@@ -370,8 +378,6 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
     () => {
       const mm = gsap.matchMedia()
       mm.add(MEDIA.motion, () => {
-        // El cambio de proyecto lo anima el contenedor (deslizamiento CSS);
-        // aquí solo queda la revelación inicial de las métricas.
         if (direction === 0 && !ghost) {
           gsap.from('[data-metric]', {
             y: 10,
@@ -379,7 +385,8 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
             duration: DUR.enter,
             ease: EASE.out,
             stagger: STAGGER.base,
-            scrollTrigger: { trigger: root.current, start: 'top 75%', once: true },
+            clearProps: 'transform',
+            scrollTrigger: { trigger: root.current, start: 'clamp(top 80%)', once: true },
           })
         }
       })
@@ -390,48 +397,54 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
   return (
     <article
       ref={root}
-      className="hud grid grid-cols-1 gap-8 rounded-2xl border border-line bg-surface/80 p-6 sm:p-8 lg:min-h-[460px] lg:grid-cols-12 lg:gap-10"
+      className="hud relative grid grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:min-h-[472px] lg:grid-cols-12 lg:gap-10"
     >
+      {/* Línea superior discreta con el tono de cada proyecto */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${ACCENT_BAR[accent] ?? ACCENT_BAR.sky}`}
+      />
+
       {/* Columna de texto */}
       <div data-slide-col className="flex flex-col lg:col-span-5">
         <div className="flex items-start justify-between gap-4">
-          <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-fg/[0.03]">
+          <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface-2">
             <Icon className={`size-5 ${tone}`} aria-hidden="true" />
           </span>
-          <div className="flex items-center gap-1">
-          {publication && (
-            <a
-              href={publication.href}
-              target="_blank"
-              rel="noreferrer"
-              title={publication.title}
-              className="inline-flex items-center gap-1.5 rounded-md border border-line px-2 py-1 text-[12px] text-zinc-300 transition-ui hover:border-accent/40 hover:text-zinc-100"
-            >
-              <BookOpenText className="size-3.5" aria-hidden="true" />
-              {publication.text}
-            </a>
-          )}
-          {link && (
-            <a
-              href={link.href}
-              {...(link.href.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })}
-              aria-label={link.text}
-              title={link.text}
-              className="rounded-md p-1.5 text-zinc-500 transition-ui hover:bg-fg/5 hover:text-zinc-100"
-            >
-              <ArrowUpRight className="size-5" />
-            </a>
-          )}
+          <div className="flex items-center gap-1.5">
+            {publication && (
+              <a
+                href={publication.href}
+                target="_blank"
+                rel="noreferrer"
+                title={publication.title}
+                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-2/80 px-2.5 py-1 text-[12px] text-zinc-200 transition-ui can-hover:hover:border-accent/40 can-hover:hover:text-zinc-100"
+              >
+                <BookOpenText className="size-3.5" aria-hidden="true" />
+                {publication.text}
+              </a>
+            )}
+            {link && (
+              <a
+                href={link.href}
+                {...(link.href.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })}
+                aria-label={link.text}
+                title={link.text}
+                className="tool-btn size-8"
+              >
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
 
         <p className="mt-6 min-h-[2lh] font-mono text-xs text-zinc-500 lg:min-h-0">
-          <span className="text-accent">{period}</span> · {label}
+          <span className="text-accent tabular-nums">{period}</span> · {label}
         </p>
-        <h3 className="mt-2 line-clamp-3 min-h-[3lh] text-xl leading-snug font-semibold tracking-tight text-balance text-zinc-100 sm:text-[1.35rem]">
+        <h3 className="mt-2 line-clamp-3 min-h-[3lh] text-xl leading-snug font-semibold tracking-tight text-balance text-zinc-100 sm:text-[1.4rem]">
           {title}
         </h3>
-        <p className="mt-3 line-clamp-3 min-h-[3lh] text-sm leading-relaxed text-pretty">{summary}</p>
+        <p className="mt-3 line-clamp-3 min-h-[3lh] text-sm leading-relaxed text-pretty text-zinc-400">{summary}</p>
 
         <Brief id={id} brief={brief} tone={tone} />
 
@@ -440,7 +453,9 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
             <div key={metric.label} data-metric>
               <dt className="sr-only">{metric.label}</dt>
               <dd>
-                <span className={`block font-mono text-lg leading-none font-medium ${tone}`}>{metric.value}</span>
+                <span className={`block font-mono text-lg leading-none font-medium tabular-nums ${tone}`}>
+                  {metric.value}
+                </span>
                 <span className="mt-1.5 block min-h-[2lh] text-[11px] leading-tight text-zinc-500">{metric.label}</span>
               </dd>
             </div>
@@ -453,7 +468,7 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
           {tags.map((tag) => (
             <li
               key={tag}
-              className="shrink-0 rounded-md border border-line bg-fg/[0.03] px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-zinc-300"
+              className="shrink-0 rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-zinc-300"
             >
               {tag}
             </li>
@@ -464,7 +479,6 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
       {/* Columna de figura */}
       <div data-slide-col className="flex flex-col lg:col-span-7">
         {model && ghost ? (
-          // La copia saliente no vuelve a cargar el visor 3D: solo su fondo.
           <div className="viewport aspect-[16/10] w-full lg:aspect-auto lg:flex-1" />
         ) : model ? (
           <Suspense fallback={<div className="viewport aspect-[16/10] w-full lg:aspect-auto lg:flex-1" />}>
@@ -475,31 +489,27 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
             type="button"
             onClick={() => onOpen(project, figIndex)}
             aria-label={`Ampliar figura: ${figure.alt}`}
-            className="group/fig relative block aspect-[16/10] w-full rounded-xl lg:aspect-auto lg:min-h-0 lg:flex-1"
+            className="viewport group/fig relative block aspect-[16/10] w-full rounded-xl border border-line/80 p-3 lg:aspect-auto lg:min-h-0 lg:flex-1"
           >
-            {/* El panel blanco se ajusta a la figura en vez de enmarcarla: con un
-                marco fijo, una matriz cuadrada dejaba 207 px de bandas vacías.
-                El contenedor absoluto da al <img> una altura definida; con
-                `h-full` sobre `aspect-ratio` se crea un ciclo y la imagen
-                desbordaba la tarjeta. */}
-            {/* La figura anterior se desvanece (swap-out) mientras la nueva entra
-                con la cortina (swap-next/prev); al terminar ya no queda nada de ella. */}
             {under && (
               <span
                 key={`${under.src}->${figure.src}`}
                 aria-hidden="true"
-                className="swap-out absolute inset-0 flex items-center justify-center"
+                onAnimationEnd={(event) => event.target === event.currentTarget && onClearUnder?.()}
+                className="swap-out absolute inset-3 flex items-center justify-center"
               >
                 <img
                   src={under.src}
                   alt=""
-                  className="h-auto w-auto max-h-full max-w-full flex-none rounded-xl border border-line bg-white p-3 shadow-sm"
+                  width={under.width}
+                  height={under.height}
+                  className="h-auto max-h-full w-auto max-w-full flex-none rounded-lg border border-line bg-white p-2.5 shadow-sm"
                 />
               </span>
             )}
             <span
               key={figure.src}
-              className={`absolute inset-0 flex items-center justify-center ${under ? (figDir < 0 ? 'swap-prev' : 'swap-next') : ''}`}
+              className={`absolute inset-3 flex items-center justify-center ${under ? (figDir < 0 ? 'swap-prev' : 'swap-next') : ''}`}
             >
               <img
                 src={figure.src}
@@ -508,10 +518,10 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
                 height={figure.height}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-auto max-h-full max-w-full flex-none rounded-xl border border-line bg-white p-3 shadow-sm transition-ui group-hover/fig:border-accent/40"
+                className="h-auto max-h-full w-auto max-w-full flex-none rounded-lg border border-line bg-white p-2.5 shadow-sm transition-ui can-hover:group-hover/fig:border-accent/45"
               />
             </span>
-            <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md border border-line bg-ink/85 px-2 py-1 font-mono text-[10px] text-zinc-300 opacity-0 transition-opacity duration-150 ease-[var(--ease-out)] group-hover/fig:opacity-100 group-focus-visible/fig:opacity-100">
+            <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md border border-line bg-surface/92 px-2.5 py-1 font-mono text-[10px] text-zinc-200 opacity-0 shadow-xs backdrop-blur-sm transition-opacity duration-160 ease-[var(--ease-out)] can-hover:group-hover/fig:opacity-100 group-focus-visible/fig:opacity-100">
               <Maximize2 className="size-3" aria-hidden="true" />
               Ver en alta resolución
             </span>
@@ -533,7 +543,9 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
                   aria-label={`Mostrar figura ${index + 1}: ${item.alt}`}
                   aria-pressed={index === figIndex}
                   className={`relative size-10 overflow-hidden rounded-md border bg-white transition-ui ${
-                    index === figIndex ? 'border-accent ring-2 ring-accent/25' : 'border-line opacity-70 hover:opacity-100'
+                    index === figIndex
+                      ? 'border-accent ring-2 ring-accent/25'
+                      : 'border-line opacity-65 can-hover:hover:opacity-100'
                   }`}
                 >
                   {item.pdf && <PdfBadge className="absolute right-0 bottom-0 z-10 rounded-none px-1 text-[8px]" />}
@@ -558,9 +570,14 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
 
 function Lightbox({ state, onClose: close, onStep }) {
   const [closing, onClose] = useExitClose(close)
+  const closeBtnRef = useRef(null)
   const { project, index } = state
   const figures = project.figures
   const figure = figures[index]
+
+  useEffect(() => {
+    closeBtnRef.current?.focus({ preventScroll: true })
+  }, [])
 
   useEffect(() => {
     const onKey = (event) => {
@@ -583,21 +600,22 @@ function Lightbox({ state, onClose: close, onStep }) {
       aria-modal="true"
       data-closing={closing || undefined}
       aria-label={figure.alt}
-      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/95 p-4 backdrop-blur-sm sm:p-8"
+      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/95 p-4 backdrop-blur-md sm:p-8"
       onClick={onClose}
     >
       <div className="modal-panel mx-auto flex w-full max-w-5xl items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <p className="font-mono text-[11px] text-zinc-500">{project.label}</p>
           <p className="mt-1 text-sm font-medium text-zinc-100">{project.title}</p>
         </div>
         <button
+          ref={closeBtnRef}
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="rounded-md border border-line p-2 text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
+          className="tool-btn shrink-0"
         >
-          <X className="size-5" />
+          <X className="size-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -609,7 +627,9 @@ function Lightbox({ state, onClose: close, onStep }) {
           <img
             src={figure.src}
             alt={figure.alt}
-            className="max-h-full max-w-full rounded-lg bg-white object-contain"
+            width={figure.width}
+            height={figure.height}
+            className="max-h-full max-w-full rounded-lg border border-line bg-white object-contain shadow-xl"
           />
         </div>
 
@@ -620,7 +640,7 @@ function Lightbox({ state, onClose: close, onStep }) {
               href={figure.pdf}
               target="_blank"
               rel="noreferrer"
-              className="mx-auto mt-3 flex w-fit items-center gap-2 rounded-md border border-line px-3 py-1.5 text-[13px] text-zinc-100 transition-ui hover:border-accent/40 hover:bg-accent/[0.06]"
+              className="mx-auto mt-3 flex w-fit items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-[13px] text-zinc-100 transition-ui can-hover:hover:border-accent/40 can-hover:hover:bg-accent/[0.06]"
             >
               <FileText className="size-4" aria-hidden="true" />
               Abrir el PDF completo
@@ -633,17 +653,17 @@ function Lightbox({ state, onClose: close, onStep }) {
             <button
               type="button"
               onClick={() => onStep(-1)}
-              className="rounded-md border border-line px-3 py-1.5 font-mono text-[11px] text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
+              className="rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-zinc-300 transition-ui can-hover:hover:border-accent/40 can-hover:hover:text-zinc-100"
             >
               Anterior
             </button>
-            <span className="font-mono text-[11px] text-zinc-500">
+            <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
               {index + 1} / {figures.length}
             </span>
             <button
               type="button"
               onClick={() => onStep(1)}
-              className="rounded-md border border-line px-3 py-1.5 font-mono text-[11px] text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
+              className="rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-zinc-300 transition-ui can-hover:hover:border-accent/40 can-hover:hover:text-zinc-100"
             >
               Siguiente
             </button>
@@ -774,136 +794,134 @@ export default function ProjectsBento() {
   const onBlur = (event) => !event.currentTarget.contains(event.relatedTarget) && setEngaged(false)
 
   return (
-    <section ref={revealRef} id="proyectos" className="mx-auto max-w-6xl 2xl:max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 md:py-20">
-      <header className="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
-        <div>
-          <p className="eyebrow">
-            <span className="text-accent">~/</span>proyectos
-          </p>
-          <h2 className="text-gradient mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-            Proyectos destacados
-          </h2>
-          <p className="mt-3 max-w-xl text-pretty">
-            Seis proyectos, del más reciente al primero que hice en el laboratorio. Cada tarjeta resume el
-            problema, el objetivo y, cuando el proyecto ya terminó, lo que encontré.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-zinc-500">
-            <span className="text-zinc-200">{pad(current + 1)}</span> / {pad(total)}
-          </span>
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Proyecto anterior"
-              className="rounded-lg border border-line p-2 text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
-            >
-              <ArrowLeft className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Proyecto siguiente"
-              className="rounded-lg border border-line p-2 text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
-            >
-              <ArrowRight className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              aria-label={paused ? 'Reanudar la rotación automática' : 'Pausar la rotación automática'}
-              aria-pressed={paused}
-              className="rounded-lg border border-line p-2 text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
-            >
-              {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-            </button>
+    <section ref={revealRef} id="proyectos" className="section-band scroll-mt-20 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 2xl:max-w-7xl">
+        <header className="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div>
+            <p className="eyebrow">
+              <span className="text-accent">~/</span>proyectos
+            </p>
+            <h2 className="text-gradient mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.1]">
+              Proyectos destacados
+            </h2>
+            <p className="mt-3 max-w-xl text-pretty">
+              Seis proyectos, del más reciente al primero que hice en el laboratorio. Cada tarjeta resume el
+              problema, el objetivo y, cuando el proyecto ya terminó, lo que encontré.
+            </p>
           </div>
-        </div>
-      </header>
 
-      <div
-        ref={stage}
-        data-reveal
-        aria-live={running ? 'off' : 'polite'}
-        aria-roledescription="carrusel"
-        onPointerEnter={onPointerEnter}
-        onPointerLeave={onPointerLeave}
-        onFocus={onFocus}
-        onBlur={onBlur}
-      >
-        {/* La key remonta la diapositiva al cambiar de proyecto; Slide anima
-            su entrada según `direction`. */}
-        <div className="grid overflow-x-clip">
-          {leaving && leaving.index !== current && (
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-zinc-500 tabular-nums">
+              <span className="font-medium text-zinc-100">{pad(current + 1)}</span> / {pad(total)}
+            </span>
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Proyecto anterior"
+                className="tool-btn"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Proyecto siguiente"
+                className="tool-btn"
+              >
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPaused((value) => !value)}
+                aria-label={paused ? 'Reanudar la rotación automática' : 'Pausar la rotación automática'}
+                aria-pressed={paused}
+                className="tool-btn"
+              >
+                {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div
+          ref={stage}
+          data-reveal
+          aria-live={running ? 'off' : 'polite'}
+          aria-roledescription="carrusel"
+          onPointerEnter={onPointerEnter}
+          onPointerLeave={onPointerLeave}
+          onFocus={onFocus}
+          onBlur={onBlur}
+        >
+          <div className="grid overflow-x-clip">
+            {leaving && leaving.index !== current && (
+              <div
+                key={leaving.key}
+                aria-hidden="true"
+                inert
+                onAnimationEnd={(event) => event.target === event.currentTarget && setLeaving(null)}
+                className={`pointer-events-none [grid-area:1/1] ${direction < 0 ? 'slide-out-right' : 'slide-out-left'}`}
+              >
+                <Slide
+                  project={PROJECTS[leaving.index]}
+                  onOpen={open}
+                  direction={direction}
+                  figIndex={leaving.figIndex}
+                  figDir={1}
+                  onSelectFig={() => {}}
+                  ghost
+                />
+              </div>
+            )}
             <div
-              key={leaving.key}
-              aria-hidden="true"
-              inert
-              onAnimationEnd={(event) => event.target === event.currentTarget && setLeaving(null)}
-              className={`pointer-events-none [grid-area:1/1] ${direction < 0 ? 'slide-out-right' : 'slide-out-left'}`}
+              key={project.id}
+              className={`[grid-area:1/1] ${leaving ? (direction < 0 ? 'slide-in-right' : 'slide-in-left') : ''}`}
             >
               <Slide
-                project={PROJECTS[leaving.index]}
+                project={project}
                 onOpen={open}
                 direction={direction}
-                figIndex={leaving.figIndex}
-                figDir={1}
-                onSelectFig={() => {}}
-                ghost
+                figIndex={figIndex}
+                underIndex={underIndex}
+                figDir={figDir}
+                onSelectFig={showFig}
+                onClearUnder={() => setUnderIndex(null)}
               />
             </div>
-          )}
-          <div
-            key={project.id}
-            className={`[grid-area:1/1] ${leaving ? (direction < 0 ? 'slide-in-right' : 'slide-in-left') : ''}`}
-          >
-            <Slide
-              project={project}
-              onOpen={open}
-              direction={direction}
-              figIndex={figIndex}
-              underIndex={underIndex}
-              figDir={figDir}
-              onSelectFig={showFig}
-            />
           </div>
         </div>
-      </div>
 
-      {/* Progreso del ciclo actual: transform scaleX, nunca width. Se reinicia
-          con cada figura y desaparece mientras la rotación está detenida. */}
-      <div aria-hidden="true" className="mx-auto mt-5 h-px w-40 overflow-hidden rounded-full bg-zinc-800">
-        <div
-          key={`${current}-${figIndex}-${running}`}
-          className={`h-full origin-left bg-accent transition-opacity duration-200 ${running ? 'opacity-100' : 'opacity-0'}`}
-          style={running ? { animation: `autoplay-progress ${dwell}ms linear forwards` } : { transform: 'scaleX(0)' }}
-        />
-      </div>
+        {/* Progreso del ciclo actual: transform scaleX, nunca width. */}
+        <div aria-hidden="true" className="mx-auto mt-5 h-px w-44 overflow-hidden rounded-full bg-zinc-800">
+          <div
+            key={`${current}-${figIndex}-${running}`}
+            className={`h-full origin-left bg-accent transition-opacity duration-200 ${running ? 'opacity-100' : 'opacity-0'}`}
+            style={running ? { animation: `autoplay-progress ${dwell}ms linear forwards` } : { transform: 'scaleX(0)' }}
+          />
+        </div>
 
-      <div data-reveal className="mt-3 flex items-center justify-center gap-1">
-        {PROJECTS.map((item, index) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => goTo(index, index > currentRef.current ? 1 : -1)}
-            aria-label={`Ir al proyecto ${index + 1}: ${item.title}`}
-            aria-current={index === current}
-            className="group/dot flex h-6 w-7 items-center justify-center"
-          >
-            {/* El punto activo se alarga con clip-path, no con width: no
-                provoca recálculo de layout. */}
-            <span
-              aria-hidden="true"
-              className={`h-1.5 w-7 rounded-full transition-[clip-path,background-color] duration-200 ease-[var(--ease-out)] ${
-                index === current
-                  ? 'bg-zinc-200 [clip-path:inset(0_0_round_9999px)]'
-                  : 'bg-zinc-700 [clip-path:inset(0_11px_round_9999px)] group-hover/dot:bg-zinc-500'
-              }`}
-            />
-          </button>
-        ))}
+        <div data-reveal className="mt-2 flex items-center justify-center gap-0.5">
+          {PROJECTS.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => goTo(index, index > currentRef.current ? 1 : -1)}
+              aria-label={`Ir al proyecto ${index + 1}: ${item.title}`}
+              aria-current={index === current}
+              className="group/dot flex h-10 w-8 items-center justify-center"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-7 rounded-full transition-[clip-path,background-color] duration-200 ease-[var(--ease-out)] ${
+                  index === current
+                    ? 'bg-accent [clip-path:inset(0_0_round_9999px)]'
+                    : 'bg-zinc-700 [clip-path:inset(0_11px_round_9999px)] can-hover:group-hover/dot:bg-zinc-500'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
       </div>
 
       {lightbox && <Lightbox state={lightbox} onClose={close} onStep={step} />}

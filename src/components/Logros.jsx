@@ -28,9 +28,15 @@ function AwardShowcase({ items, active, setActive, onExpand }) {
 
   return (
     <div ref={rootRef} {...autoplay.bind} data-reveal className="hud mb-6 grid gap-6 rounded-2xl border border-line bg-surface p-4 sm:p-6 lg:grid-cols-12">
-      <div className="relative h-[380px] overflow-hidden sm:h-[480px] lg:col-span-8">
+      <div className="relative h-[380px] min-w-0 overflow-hidden sm:h-[480px] lg:col-span-8">
         {leaving !== null && leaving !== active && (
-          <div key={`salida-${leaving}-${active}`} aria-hidden="true" className="cert-out pointer-events-none absolute inset-0">
+          <div
+            key={`salida-${leaving}-${active}`}
+            aria-hidden="true"
+            inert
+            onAnimationEnd={(event) => event.target === event.currentTarget && setLeaving(null)}
+            className="cert-out pointer-events-none absolute inset-0"
+          >
             <ZoomCanvas src={items[leaving].doc} preview={items[leaving].doc} alt="" ratio={items[leaving].ratio} />
           </div>
         )}
@@ -45,18 +51,18 @@ function AwardShowcase({ items, active, setActive, onExpand }) {
           />
         </div>
       </div>
-      <div key={`${item.id}-info`} className="grid-enter flex flex-col lg:col-span-4">
-        <p className="font-mono text-[11px] text-zinc-500">
+      <div key={`${item.id}-info`} className="slide-enter flex flex-col lg:col-span-4">
+        <p className="font-mono text-[11px] text-accent tabular-nums">
           Premio · {item.year}
         </p>
         <h3 className="mt-2 text-2xl leading-tight font-semibold text-balance text-zinc-100">{item.title}</h3>
-        <p className="mt-2 text-sm text-zinc-300">{item.issuer}</p>
-        <p className="mt-4 text-sm leading-relaxed text-pretty">{item.detail}</p>
+        <p className="mt-2 text-sm font-medium text-zinc-300">{item.issuer}</p>
+        <p className="mt-4 text-sm leading-relaxed text-pretty text-zinc-400">{item.detail}</p>
         <a
           href={item.pdf}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex w-fit items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] text-zinc-100 transition-ui hover:border-accent/40 hover:bg-accent/[0.06]"
+          className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg border border-line bg-surface-2 px-3.5 py-2 text-[13px] font-medium text-zinc-100 transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.08]"
         >
           <Download className="size-4" aria-hidden="true" />
           Abrir el PDF original
@@ -445,7 +451,12 @@ const GROUP_LABEL = Object.fromEntries(GROUPS.map((g) => [g.id, g.label]))
 
 function Viewer({ items, index, onClose: close, onStep }) {
   const [closing, onClose] = useExitClose(close)
+  const closeBtnRef = useRef(null)
   const item = items[index]
+
+  useEffect(() => {
+    closeBtnRef.current?.focus({ preventScroll: true })
+  }, [])
 
   useEffect(() => {
     const onKey = (event) => {
@@ -468,31 +479,31 @@ function Viewer({ items, index, onClose: close, onStep }) {
       aria-modal="true"
       data-closing={closing || undefined}
       aria-label={item.title}
-      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/95 p-4 backdrop-blur-sm sm:p-8"
+      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/95 p-4 backdrop-blur-md sm:p-8"
       onClick={onClose}
     >
       <div className="modal-panel mx-auto flex w-full max-w-5xl items-start justify-between gap-4">
-        <div>
-          <p className="font-mono text-[11px] text-zinc-500">
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] text-zinc-500 tabular-nums">
             {GROUP_LABEL[item.group]} · {item.year}
           </p>
           <p className="mt-1 text-sm font-medium text-zinc-100">{item.title}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           {item.pdf && (
             <a
               href={item.pdf}
               target="_blank"
               rel="noreferrer"
               onClick={(event) => event.stopPropagation()}
-              className="inline-flex h-9 items-center gap-2 rounded-md border border-line px-3 text-[13px] text-zinc-200 transition-ui hover:border-accent/40 hover:bg-accent/[0.06]"
+              className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3 text-[13px] text-zinc-200 transition-ui can-hover:hover:border-accent/40 can-hover:hover:bg-accent/[0.06]"
             >
               <Download className="size-4" aria-hidden="true" />
               Abrir PDF
             </a>
           )}
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="tool-btn">
-            <X className="size-5" />
+          <button ref={closeBtnRef} type="button" onClick={onClose} aria-label="Cerrar" className="tool-btn">
+            <X className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -518,10 +529,10 @@ function Viewer({ items, index, onClose: close, onStep }) {
               src={item.doc}
               alt={`Documento: ${item.title}`}
               decoding="async"
-              className="max-h-full max-w-full rounded-lg bg-white object-contain"
+              className="max-h-full max-w-full rounded-lg border border-line bg-white object-contain shadow-xl"
             />
           ) : (
-            <div className="flex max-w-md flex-col items-center gap-3 rounded-xl border border-line bg-surface/80 p-10 text-center">
+            <div className="flex max-w-md flex-col items-center gap-3 rounded-xl border border-line bg-surface p-10 text-center">
               <ShieldCheck className="size-8 text-emerald-700" aria-hidden="true" />
               <p className="text-sm text-pretty text-zinc-400">{item.docNote}</p>
             </div>
@@ -530,24 +541,24 @@ function Viewer({ items, index, onClose: close, onStep }) {
 
         <figcaption className="mx-auto mt-4 max-w-2xl text-center text-[13px] leading-relaxed text-pretty text-zinc-400">
           <span className="text-zinc-200">{item.issuer}</span> · {item.detail}
-          {item.docLabel && <span className="mt-1 block font-mono text-[11px] text-zinc-600">{item.docLabel}</span>}
+          {item.docLabel && <span className="mt-1 block font-mono text-[11px] text-zinc-500">{item.docLabel}</span>}
         </figcaption>
 
         <div className="mt-4 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => onStep(-1)}
-            className="rounded-md border border-line px-3 py-1.5 font-mono text-[11px] text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
+            className="rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-zinc-300 transition-ui can-hover:hover:border-accent/40 can-hover:hover:text-zinc-100"
           >
             Anterior
           </button>
-          <span className="font-mono text-[11px] text-zinc-500">
+          <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
             {index + 1} / {items.length}
           </span>
           <button
             type="button"
             onClick={() => onStep(1)}
-            className="rounded-md border border-line px-3 py-1.5 font-mono text-[11px] text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100"
+            className="rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-zinc-300 transition-ui can-hover:hover:border-accent/40 can-hover:hover:text-zinc-100"
           >
             Siguiente
           </button>
@@ -585,100 +596,102 @@ export default function Logros() {
   const withDoc = ACHIEVEMENTS.filter((item) => item.doc).length
 
   return (
-    <section ref={revealRef} id="logros" className="mx-auto max-w-6xl 2xl:max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 md:py-20">
-      <header className="mb-8" data-reveal>
-        <p className="eyebrow">
-          <span className="text-accent">~/</span>logros
-        </p>
-        <h2 className="text-gradient mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-          Logros y certificados
-        </h2>
-        <p className="mt-3 max-w-2xl text-pretty">
-          {ACHIEVEMENTS.length} logros verificados, {withDoc} con su documento consultable. Los premios se muestran en
-          grande con su PDF original; acércalo para leer cualquier detalle.
-        </p>
-      </header>
+    <section ref={revealRef} id="logros" className="section-band scroll-mt-20 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 2xl:max-w-7xl">
+        <header className="mb-8" data-reveal>
+          <p className="eyebrow">
+            <span className="text-accent">~/</span>logros
+          </p>
+          <h2 className="text-gradient mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.1]">
+            Logros y certificados
+          </h2>
+          <p className="mt-3 max-w-2xl text-pretty">
+            {ACHIEVEMENTS.length} logros verificados, {withDoc} con su documento consultable. Los premios se muestran en
+            grande con su PDF original; acércalo para leer cualquier detalle.
+          </p>
+        </header>
 
-      <div data-reveal className="mb-8 flex flex-wrap gap-2">
-        {GROUPS.map(({ id, label, icon: Icon }) => {
-          const active = group === id
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => {
-                setGroup(id)
-                setOpen(null)
-              }}
-              aria-pressed={active}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] transition-ui ${
-                active
-                  ? 'border-fg/20 bg-fg/10 text-zinc-100'
-                  : 'border-line text-zinc-400 hover:bg-fg/5 hover:text-zinc-200'
-              }`}
-            >
-              <Icon className="size-3.5" aria-hidden="true" />
-              {label}
-              <span className="font-mono text-[11px] text-zinc-500">{counts[id] ?? 0}</span>
-            </button>
-          )
-        })}
-      </div>
-
-      {/* La key por categoría remonta la lista al filtrar, y grid-enter atenúa
-          esa entrada en lugar de reemplazar 35 tarjetas de golpe. */}
-      {showcase && (
-        <AwardShowcase items={items} active={featured} setActive={setFeatured} onExpand={() => setOpen(featured)} />
-      )}
-
-      <ul key={group} className="grid-enter grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => (
-          <li key={item.id} data-reveal>
-            <button
-              type="button"
-              onClick={() => (showcase ? setFeatured(index) : setOpen(index))}
-              aria-pressed={showcase ? index === featured : undefined}
-              className={`group flex h-full w-full flex-col rounded-xl border p-4 text-left transition-ui ${
-                showcase && index === featured
-                  ? 'border-accent/50 bg-accent/[0.05] ring-2 ring-accent/20'
-                  : item.highlight
-                  ? 'border-amber-500/20 bg-gradient-to-br from-amber-300/[0.06] to-transparent hover:border-amber-500/40'
-                  : 'border-line bg-surface/80 hover:border-fg/20'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span className="font-mono text-[11px] text-zinc-500">
-                  {GROUP_LABEL[item.group]}
-                </span>
-                <span className="font-mono text-[11px] text-zinc-500">{item.year}</span>
-              </div>
-
-              <h3 className="mt-3 text-sm leading-snug font-medium text-balance text-zinc-100">{item.title}</h3>
-              <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{item.issuer}</p>
-
-              <span
-                className={`mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-[11px] transition-ui ${
-                  item.doc
-                    ? 'text-zinc-500 group-hover:text-zinc-300'
-                    : 'text-zinc-600 group-hover:text-zinc-500'
+        <div data-reveal className="mb-8 flex flex-wrap gap-2">
+          {GROUPS.map(({ id, label, icon: Icon }) => {
+            const active = group === id
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setGroup(id)
+                  setOpen(null)
+                }}
+                aria-pressed={active}
+                className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] transition-ui ${
+                  active
+                    ? 'border-accent/45 bg-accent/[0.09] font-medium text-zinc-100 shadow-xs'
+                    : 'border-line bg-surface/85 text-zinc-400 can-hover:hover:border-accent/30 can-hover:hover:text-zinc-100'
                 }`}
               >
-                {item.doc ? (
-                  <>
-                    <FileCheck2 className="size-3" aria-hidden="true" />
-                    {showcase ? 'Mostrar en grande' : item.pdf ? 'Ver PDF con zoom' : 'Ver documento'}
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="size-3" aria-hidden="true" />
-                    Verificado, sin publicar
-                  </>
-                )}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+                <Icon className={`size-3.5 ${active ? 'text-accent' : ''}`} aria-hidden="true" />
+                {label}
+                <span className="font-mono text-[11px] text-zinc-500 tabular-nums">{counts[id] ?? 0}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {showcase && (
+          <AwardShowcase items={items} active={featured} setActive={setFeatured} onExpand={() => setOpen(featured)} />
+        )}
+
+        <div data-reveal>
+          <ul key={group} className="grid-enter grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((item, index) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => (showcase ? setFeatured(index) : setOpen(index))}
+                  aria-pressed={showcase ? index === featured : undefined}
+                  className={`hud group flex h-full w-full flex-col rounded-xl border p-4 text-left transition-ui ${
+                    showcase && index === featured
+                      ? 'border-accent/55 bg-surface ring-2 ring-accent/20'
+                      : item.highlight
+                        ? 'border-amber-500/25 bg-gradient-to-br from-amber-400/[0.07] via-surface to-surface can-hover:hover:border-amber-500/45'
+                        : 'border-line bg-surface can-hover:hover:border-accent/35'
+                  }`}
+                >
+                  <div className="flex w-full items-start justify-between gap-3">
+                    <span className="font-mono text-[11px] text-zinc-500">
+                      {GROUP_LABEL[item.group]}
+                    </span>
+                    <span className="font-mono text-[11px] text-zinc-500 tabular-nums">{item.year}</span>
+                  </div>
+
+                  <h3 className="mt-3 text-base leading-snug font-semibold text-balance text-zinc-100">{item.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{item.issuer}</p>
+
+                  <span
+                    className={`mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-[11px] transition-ui ${
+                      item.doc
+                        ? 'text-zinc-500 can-hover:group-hover:text-accent'
+                        : 'text-zinc-600 can-hover:group-hover:text-zinc-400'
+                    }`}
+                  >
+                    {item.doc ? (
+                      <>
+                        <FileCheck2 className="size-3" aria-hidden="true" />
+                        {showcase ? 'Mostrar en grande' : item.pdf ? 'Ver PDF con zoom' : 'Ver documento'}
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheck className="size-3" aria-hidden="true" />
+                        Verificado, sin publicar
+                      </>
+                    )}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       {open !== null && <Viewer items={items} index={open} onClose={close} onStep={step} />}
     </section>

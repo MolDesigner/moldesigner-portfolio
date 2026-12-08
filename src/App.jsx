@@ -15,7 +15,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="contenido-principal" tabIndex={-1} className="outline-none">
         <Hero />
         <Cita />
         <SobreMi />

@@ -24,6 +24,12 @@ const pad = (n) => String(n).padStart(2, '0')
 
 function Fullscreen({ photo, onClose: close, onZoom }) {
   const [closing, onClose] = useExitClose(close)
+  const closeBtnRef = useRef(null)
+
+  useEffect(() => {
+    closeBtnRef.current?.focus({ preventScroll: true })
+  }, [])
+
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
@@ -43,15 +49,15 @@ function Fullscreen({ photo, onClose: close, onZoom }) {
       aria-modal="true"
       data-closing={closing || undefined}
       aria-label={photo.caption}
-      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/97 px-3 pt-3 pb-4 backdrop-blur-sm sm:px-6 sm:pt-5"
+      className="modal-backdrop fixed inset-0 z-50 flex flex-col bg-ink/97 px-3 pt-3 pb-4 backdrop-blur-md sm:px-6 sm:pt-5"
     >
       <div className="modal-panel flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-zinc-100">{photo.caption}</p>
           <p className="font-mono text-[11px] text-zinc-500">{formatDate(photo.date)}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Cerrar" className="tool-btn">
-          <X className="size-5" />
+        <button ref={closeBtnRef} type="button" onClick={onClose} aria-label="Cerrar" className="tool-btn shrink-0">
+          <X className="size-5" aria-hidden="true" />
         </button>
       </div>
       <div className="spectrum-line modal-panel mt-3 mb-3" />
@@ -179,7 +185,7 @@ export default function Galeria() {
   if (!photo) return null
 
   return (
-    <section ref={revealRef} id="galeria" className="mx-auto max-w-6xl 2xl:max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 md:py-20">
+    <section ref={revealRef} id="galeria" className="mx-auto max-w-6xl scroll-mt-20 border-t border-line/70 px-5 py-16 sm:px-8 md:py-20 2xl:max-w-7xl">
       <header className="mb-8" data-reveal>
         <p className="eyebrow">
           <span className="text-accent">~/</span>galeria
@@ -205,13 +211,13 @@ export default function Galeria() {
               onClick={() => chooseSection(id)}
               className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] transition-ui ${
                 active
-                  ? 'border-accent/40 bg-accent/[0.08] text-zinc-100'
-                  : 'border-line text-zinc-400 hover:bg-fg/5 hover:text-zinc-200'
+                  ? 'border-accent/45 bg-accent/[0.09] font-medium text-zinc-100 shadow-xs'
+                  : 'border-line bg-surface/85 text-zinc-400 can-hover:hover:border-accent/30 can-hover:hover:text-zinc-100'
               }`}
             >
-              <Icon className="size-3.5" aria-hidden="true" />
+              <Icon className={`size-3.5 ${active ? 'text-accent' : ''}`} aria-hidden="true" />
               {label}
-              <span className="font-mono text-[11px] text-zinc-500">{counts[id]}</span>
+              <span className="font-mono text-[11px] text-zinc-500 tabular-nums">{counts[id]}</span>
             </button>
           )
         })}
@@ -226,8 +232,10 @@ export default function Galeria() {
               type="button"
               aria-pressed={active}
               onClick={() => chooseYear(value)}
-              className={`rounded-md px-2.5 py-1 font-mono text-[12px] transition-ui ${
-                active ? 'bg-zinc-100 text-ink' : 'text-zinc-500 hover:bg-fg/5 hover:text-zinc-200'
+              className={`rounded-md px-2.5 py-1 font-mono text-[12px] tabular-nums transition-ui ${
+                active
+                  ? 'bg-zinc-100 font-medium text-ink shadow-xs'
+                  : 'text-zinc-500 can-hover:hover:bg-fg/5 can-hover:hover:text-zinc-200'
               }`}
             >
               {value === ALL_YEARS ? 'todos los años' : value}
@@ -248,7 +256,7 @@ export default function Galeria() {
         ref={stageRef}
         {...autoplay.bind}
         data-reveal
-        className="hud mt-6 rounded-xl border border-line bg-surface/60 p-3 outline-none sm:p-4"
+        className="hud mt-6 rounded-2xl border border-line bg-surface p-3 sm:p-4"
         tabIndex={0}
         onKeyDown={onKeyDown}
         aria-roledescription="carrusel"
@@ -266,18 +274,21 @@ export default function Galeria() {
             key={`${photo.src}-bg`}
             src={photo.thumb}
             alt=""
+            width={480}
+            height={360}
             aria-hidden="true"
             className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
           />
-                    {/* Deslizamiento horizontal: la foto anterior sale por un lado mientras
-              la nueva entra por el otro, juntas. La key reinicia la animación. */}
           {under && under.src !== photo.src && (
             <img
               key={`${under.src}->${photo.src}`}
               src={under.src}
               alt=""
+              width={under.width}
+              height={under.height}
               aria-hidden="true"
               draggable="false"
+              onAnimationEnd={(event) => event.target === event.currentTarget && setUnder(null)}
               className={`absolute inset-0 h-full w-full object-contain ${dir < 0 ? 'slide-out-right' : 'slide-out-left'}`}
             />
           )}
@@ -296,35 +307,35 @@ export default function Galeria() {
             type="button"
             onClick={() => go(-1)}
             aria-label="Foto anterior"
-            className="tool-btn absolute top-1/2 left-3 size-10 -translate-y-1/2 bg-ink/70"
+            className="tool-btn absolute top-1/2 left-3 size-10 -translate-y-1/2 bg-surface/80 backdrop-blur-md"
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => go(1)}
             aria-label="Foto siguiente"
-            className="tool-btn absolute top-1/2 right-3 size-10 -translate-y-1/2 bg-ink/70"
+            className="tool-btn absolute top-1/2 right-3 size-10 -translate-y-1/2 bg-surface/80 backdrop-blur-md"
           >
-            <ArrowRight className="size-4" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
           <div className="absolute top-3 right-3 flex items-center gap-2">
-            <span className="rounded-md bg-ink/70 px-2 py-1 font-mono text-[11px] text-zinc-300">
+            <span className="rounded-md border border-line bg-surface/80 px-2.5 py-1 font-mono text-[11px] text-zinc-200 tabular-nums backdrop-blur-md">
               {pad(index + 1)} / {pad(total)}
             </span>
             <button
               type="button"
               onClick={() => setFullscreen(true)}
               aria-label="Ver en pantalla completa"
-              className="tool-btn bg-ink/70"
+              className="tool-btn bg-surface/80 backdrop-blur-md"
             >
-              <Expand className="size-4" />
+              <Expand className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1" aria-live="polite">
-          <p className="text-sm text-zinc-100">{photo.caption}</p>
+        <div className="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1" aria-live="polite">
+          <p className="text-sm font-medium text-zinc-100">{photo.caption}</p>
           <p className="font-mono text-[11px] text-zinc-500">{formatDate(photo.date)}</p>
         </div>
 
@@ -332,7 +343,7 @@ export default function Galeria() {
         <div ref={stripRef} className="relative mt-4 flex gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
           {groups.map((group) => (
             <div key={group.year} className="flex shrink-0 items-end gap-1.5">
-              <span className="mr-1 self-stretch border-l border-accent/40 pl-2 font-mono text-[11px] text-accent [writing-mode:vertical-rl] rotate-180">
+              <span className="mr-1 self-stretch border-l-2 border-accent/45 pl-2 font-mono text-[11px] font-medium text-accent tabular-nums [writing-mode:vertical-rl] rotate-180">
                 {group.year}
               </span>
               {group.items.map(({ photo: p, i }) => (
@@ -343,7 +354,9 @@ export default function Galeria() {
                   aria-label={`${p.caption}, ${formatDate(p.date)}`}
                   aria-current={i === index}
                   className={`h-14 w-20 shrink-0 overflow-hidden rounded-md border transition-ui sm:h-16 sm:w-24 ${
-                    i === index ? 'border-accent opacity-100' : 'border-line opacity-55 hover:opacity-90'
+                    i === index
+                      ? 'border-accent opacity-100 ring-2 ring-accent/25'
+                      : 'border-line opacity-55 can-hover:hover:opacity-90'
                   }`}
                 >
                   <img

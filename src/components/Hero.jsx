@@ -34,24 +34,37 @@ function LinkedinIcon(props) {
 export default function Hero() {
   const root = useRef(null)
 
-  /* Una sola secuencia al cargar: el texto entra escalonado de arriba abajo,
-     la foto se revela con clip-path y las áreas cierran la frase. Con
-     movimiento reducido no se mueve nada y todo aparece en su lugar. */
+  /* Una sola coreografía de apertura: el texto entra escalonado de arriba abajo,
+     el retrato se revela con clip-path y un asentamiento fotográfico sutil, y
+     las tres áreas de enfoque cierran la entrada. */
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
       mm.add(MEDIA.motion, () => {
         const tl = gsap.timeline({ defaults: { ease: EASE.out, duration: DUR.enter } })
-        // fromTo con valores finales explícitos: no depende de leer el estado
-        // computado, que en el doble montaje de desarrollo puede estar a medias.
-        tl.fromTo('[data-hero="text"]', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: STAGGER.base })
+        tl.fromTo(
+          '[data-hero="text"]',
+          { y: 14, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, stagger: STAGGER.base, clearProps: 'transform' },
+        )
           .fromTo(
             '[data-hero="photo"]',
             { clipPath: 'inset(100% 0% 0% 0%)' },
-            { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.reveal },
-            0.12,
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.reveal, clearProps: 'clipPath' },
+            0.1,
           )
-          .fromTo('[data-hero="area"]', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: STAGGER.tight }, '-=0.35')
+          .fromTo(
+            '[data-hero="photo-img"]',
+            { scale: 1.05 },
+            { scale: 1, duration: DUR.reveal + 0.14, ease: EASE.soft, clearProps: 'transform' },
+            0.1,
+          )
+          .fromTo(
+            '[data-hero="area"]',
+            { y: 12, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, stagger: STAGGER.tight, clearProps: 'transform' },
+            '-=0.36',
+          )
       })
     },
     { scope: root },
@@ -59,9 +72,7 @@ export default function Hero() {
 
   return (
     <section ref={root} id="top" className="relative overflow-hidden">
-      {/* Fondo: retícula + halo */}
-      {/* Fondo atmosférico: retícula que parpadea muy tenue, enmascarada para
-          desvanecerse antes de llegar al texto. */}
+      {/* Fondo atmosférico: retícula tenue + halo espectral que sigue el tema. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_70%_0%,black,transparent_75%)]"
@@ -70,92 +81,109 @@ export default function Hero() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[min(900px,140vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.10),rgb(4_120_87/0.05)_55%,transparent)] blur-2xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[min(920px,140vw)] -translate-x-1/2 rounded-full blur-2xl"
+        style={{ background: 'var(--hero-halo)' }}
       />
 
-      <div className="relative mx-auto max-w-6xl 2xl:max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20 md:pb-14">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
-        <div className="order-2 lg:order-1">
-        <span data-hero="text" className="inline-flex items-center gap-2 rounded-full border border-line bg-fg/[0.03] py-1 pr-3 pl-1.5 font-mono text-xs text-zinc-300">
-          <span className="flex size-4 items-center justify-center">
-            <span className="size-1.5 rounded-full bg-accent" />
-          </span>
-          @MolDesigner · AI &amp; Drug Discovery
-        </span>
-
-        <h1 data-hero="text" className="text-gradient mt-7 pb-2 text-6xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">
-          <span className="mr-[0.2em] align-[0.12em] text-[0.5em] text-zinc-500">QFB.</span>Ángel Urdez
-        </h1>
-
-        <p data-hero="text" className="mt-3 font-mono text-xs text-zinc-500 sm:text-sm">
-          Luis Ángel Urdez Rojas · QFB · Maestría en Ciencias en IA (UAQ)
-        </p>
-
-        <p data-hero="text" className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
-          Químico Farmacéutico Biólogo enfocado en el descubrimiento de fármacos in silico. Aplico redes
-          neuronales de grafos al cribado virtual de moléculas y visión por computadora al análisis de imágenes
-          biomédicas.
-        </p>
-
-        <div data-hero="text" className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-zinc-100 px-5 text-sm font-medium text-zinc-900 transition-ui hover:bg-zinc-200"
-          >
-            <GithubIcon className="size-4" />
-            GitHub
-            <ArrowUpRight className="size-4 transition-transform duration-200 ease-[var(--ease-out)] can-hover:group-hover:-translate-y-0.5 can-hover:group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-fg/[0.03] px-5 text-sm font-medium text-zinc-100 transition-ui hover:border-fg/20 hover:bg-fg/[0.06]"
-          >
-            <LinkedinIcon className="size-4" />
-            LinkedIn
-            <ArrowUpRight className="size-4 transition-transform duration-200 ease-[var(--ease-out)] can-hover:group-hover:-translate-y-0.5 can-hover:group-hover:translate-x-0.5" />
-          </a>
-        </div>
-        </div>
-
-        {/* Retrato enmarcado como el visor de un instrumento: mismas marcas de
-            esquina que los paneles, para que la foto pertenezca al sistema. */}
-        <figure data-hero="photo" className="order-1 w-64 sm:w-72 lg:order-2 lg:w-full">
-          <div className="hud rounded-lg border border-line bg-surface/60 p-2">
-            <img
-              src="/images/perfil/foto-perfil.webp"
-              alt="Retrato de Ángel Urdez"
-              width={800}
-              height={800}
-              fetchPriority="high"
-              decoding="async"
-              className="aspect-square w-full rounded-md object-cover"
-            />
-          </div>
-          {/* Cédula justo debajo de la foto: el número basta para verificarla en
-              el Registro Nacional de Profesionistas. */}
-          <figcaption className="mt-3 flex items-center justify-center gap-2 rounded-md border border-line bg-surface/80 px-3 py-1.5 whitespace-nowrap lg:justify-start">
-            <BadgeCheck className="size-3.5 shrink-0 text-accent-3" aria-hidden="true" />
-            <span className="text-[12px] text-zinc-400">Cédula profesional</span>
-            <span className="font-mono text-[13px] tracking-wide text-zinc-100 tabular-nums">{CEDULA}</span>
-          </figcaption>
-        </figure>
-        </div>
-
-        <ul className="mt-14 grid gap-3 sm:grid-cols-3">
-          {FOCUS_AREAS.map(({ icon: Icon, title }) => (
-            // GSAP anima el <li>; la transición CSS de hover vive en la tarjeta
-            // interior, así las dos no se pelean por opacity/transform.
-            <li key={title} data-hero="area">
-            <MagicCard className="flex h-full items-center gap-4 rounded-2xl border border-line bg-surface/80 p-4 transition-ui hover:border-fg/15">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-fg/[0.03]">
-                <Icon className="size-5 text-accent" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 md:pb-16 2xl:max-w-7xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_372px] lg:gap-14">
+          <div className="order-2 lg:order-1">
+            <span
+              data-hero="text"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/85 py-1 pr-3.5 pl-2 font-mono text-xs text-zinc-300 shadow-xs backdrop-blur-xs"
+            >
+              <span className="flex size-4 items-center justify-center rounded-full bg-accent/15">
+                <span className="size-1.5 rounded-full bg-accent" />
               </span>
-              <p className="min-w-0 text-sm leading-snug font-medium text-pretty text-zinc-100">{title}</p>
-            </MagicCard>
+              <span translate="no">@MolDesigner</span> · AI &amp; Drug Discovery
+            </span>
+
+            <h1
+              data-hero="text"
+              className="text-gradient mt-7 pb-2 text-6xl font-semibold tracking-tight sm:text-7xl lg:text-[5.25rem] lg:leading-[1.02]"
+            >
+              <span className="mr-[0.2em] align-[0.12em] font-mono text-[0.42em] font-medium tracking-normal text-accent">
+                QFB.
+              </span>
+              Ángel Urdez
+            </h1>
+
+            <p data-hero="text" className="mt-3 font-mono text-xs text-zinc-500 sm:text-sm">
+              Luis Ángel Urdez Rojas · QFB · Maestría en Ciencias en IA (UAQ)
+            </p>
+
+            <p data-hero="text" className="mt-6 max-w-[60ch] text-lg leading-relaxed text-pretty text-zinc-300 sm:text-xl">
+              Químico Farmacéutico Biólogo enfocado en el descubrimiento de fármacos in silico. Aplico redes
+              neuronales de grafos al cribado virtual de moléculas y visión por computadora al análisis de imágenes
+              biomédicas.
+            </p>
+
+            <div data-hero="text" className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-zinc-100 px-5 text-sm font-medium text-ink shadow-sm transition-ui can-hover:hover:-translate-y-px can-hover:hover:bg-zinc-200"
+              >
+                <GithubIcon className="size-4" />
+                GitHub
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 ease-[var(--ease-out)] can-hover:group-hover:-translate-y-0.5 can-hover:group-hover:translate-x-0.5"
+                />
+              </a>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface/80 px-5 text-sm font-medium text-zinc-100 shadow-xs transition-ui can-hover:hover:-translate-y-px can-hover:hover:border-accent/40 can-hover:hover:bg-surface"
+              >
+                <LinkedinIcon className="size-4" />
+                LinkedIn
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 ease-[var(--ease-out)] can-hover:group-hover:-translate-y-0.5 can-hover:group-hover:translate-x-0.5"
+                />
+              </a>
+            </div>
+          </div>
+
+          {/* Retrato enmarcado como visor óptico de instrumento: pieza firma del Hero. */}
+          <figure data-hero="photo" className="order-1 mx-auto w-64 sm:w-72 lg:order-2 lg:mx-0 lg:w-full">
+            <div className="instrument-frame hud rounded-xl border border-line bg-surface/85 p-2.5">
+              <div className="overflow-hidden rounded-lg bg-surface-2">
+                <img
+                  data-hero="photo-img"
+                  src="/images/perfil/foto-perfil.webp"
+                  alt="Retrato de Ángel Urdez"
+                  width={800}
+                  height={800}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-square w-full object-cover"
+                />
+              </div>
+            </div>
+            {/* Cédula justo debajo de la foto: verificable en el Registro Nacional. */}
+            <figcaption className="mt-3.5 flex items-center justify-center gap-2 rounded-lg border border-line bg-surface/90 px-3.5 py-2 whitespace-nowrap shadow-xs lg:justify-between">
+              <span className="inline-flex items-center gap-2">
+                <BadgeCheck className="size-3.5 shrink-0 text-accent-3" aria-hidden="true" />
+                <span className="text-[12px] text-zinc-400">Cédula profesional</span>
+              </span>
+              <span className="font-mono text-[13px] font-medium tracking-wide text-zinc-100 tabular-nums">{CEDULA}</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <ul className="mt-14 grid gap-3.5 sm:grid-cols-3">
+          {FOCUS_AREAS.map(({ icon: Icon, title }) => (
+            <li key={title} data-hero="area">
+              <MagicCard className="hud flex h-full items-center gap-4 rounded-2xl border border-line bg-surface/90 p-4 transition-ui can-hover:hover:border-accent/30">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/[0.07]">
+                  <Icon className="size-5 text-accent" aria-hidden="true" />
+                </span>
+                <p className="min-w-0 text-sm leading-snug font-medium text-pretty text-zinc-100">{title}</p>
+              </MagicCard>
             </li>
           ))}
         </ul>

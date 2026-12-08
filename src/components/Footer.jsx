@@ -40,34 +40,37 @@ export default function Footer() {
   const revealRef = useRef(null)
   useReveal(revealRef)
   return (
-    <footer ref={revealRef} id="contacto" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between">
+    <footer ref={revealRef} id="contacto" className="scroll-mt-20 bg-surface-2">
+      <div className="spectrum-line" aria-hidden="true" />
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-end md:justify-between 2xl:max-w-7xl">
         <div data-reveal>
-          <p className="text-gradient text-2xl font-semibold tracking-tight">Si te interesa colaborar, escríbeme</p>
-          <p className="mt-2 max-w-sm text-sm text-pretty">
+          <p className="text-gradient font-display text-3xl font-semibold tracking-tight">
+            Si te interesa colaborar, escríbeme
+          </p>
+          <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-pretty text-zinc-400">
             Abierto a proyectos de investigación en IA aplicada a química, farmacia y biomedicina.
           </p>
           <a
             href={LINKEDIN_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-100 px-5 text-sm font-medium text-zinc-900 transition-ui hover:bg-zinc-200"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-100 px-5 text-sm font-medium text-ink shadow-sm transition-ui can-hover:hover:-translate-y-px can-hover:hover:bg-zinc-200"
           >
             <LinkedinIcon className="size-4" />
             Escríbeme por LinkedIn
           </a>
-          <p className="mt-2 text-[13px] text-zinc-500">Es la forma más rápida de contactarme.</p>
+          <p className="mt-2.5 text-[13px] text-zinc-500">Es la forma más rápida de contactarme.</p>
         </div>
 
-        <ul data-reveal className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:gap-6">
+        <ul data-reveal className="flex flex-col gap-2.5 text-sm sm:flex-row sm:flex-wrap sm:gap-3">
           {CONTACTS.map(({ label, href, Icon, external }) => (
             <li key={label}>
               <a
                 href={href}
                 {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                className="inline-flex items-center gap-2 text-zinc-400 transition-ui hover:text-zinc-100"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface/85 px-3 py-2 text-zinc-300 transition-ui can-hover:hover:border-accent/40 can-hover:hover:text-zinc-100"
               >
-                <Icon className="size-4" aria-hidden="true" />
+                <Icon className="size-4 text-accent" aria-hidden="true" />
                 {label}
               </a>
             </li>
@@ -75,8 +78,8 @@ export default function Footer() {
         </ul>
       </div>
 
-      <div className="mx-auto max-w-6xl 2xl:max-w-7xl border-t border-line px-5 py-6 font-mono text-xs text-zinc-600 sm:px-8">
-        © {CURRENT_YEAR} Luis Ángel Urdez Rojas · MolDesigner
+      <div className="mx-auto max-w-6xl border-t border-line px-5 py-6 font-mono text-xs text-zinc-500 sm:px-8 2xl:max-w-7xl">
+        © {CURRENT_YEAR} Luis Ángel Urdez Rojas · <span translate="no">MolDesigner</span>
       </div>
     </footer>
   )

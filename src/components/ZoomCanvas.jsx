@@ -152,7 +152,7 @@ export default function ZoomCanvas({ src, preview, alt, ratio = POSTER_RATIO, im
   }, [zoomed])
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col">
+    <div className="relative flex h-full min-h-0 min-w-0 flex-col">
       <div
         ref={frameRef}
         onPointerDown={onPointerDown}
@@ -182,7 +182,7 @@ export default function ZoomCanvas({ src, preview, alt, ratio = POSTER_RATIO, im
             alt={alt}
             draggable="false"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-contain shadow-[0_0_0_1px_rgb(140_180_255/0.18),0_30px_80px_-20px_rgb(0_0_0/0.8)]"
+            className="absolute inset-0 h-full w-full object-contain shadow-[0_18px_50px_-18px_rgb(0_0_0/0.45)] ring-1 ring-line"
           />
           {wantsHi && (
             <img
@@ -210,7 +210,7 @@ export default function ZoomCanvas({ src, preview, alt, ratio = POSTER_RATIO, im
             aria-label="Alejar"
             className="tool-btn"
           >
-            <Minus className="size-4" />
+            <Minus className="size-4" aria-hidden="true" />
           </button>
           <output
             aria-live="polite"
@@ -225,14 +225,14 @@ export default function ZoomCanvas({ src, preview, alt, ratio = POSTER_RATIO, im
             aria-label="Acercar"
             className="tool-btn"
           >
-            <Plus className="size-4" />
+            <Plus className="size-4" aria-hidden="true" />
           </button>
           <button type="button" onClick={reset} disabled={!zoomed} aria-label="Ver cartel completo" className="tool-btn">
-            <RotateCcw className="size-4" />
+            <RotateCcw className="size-4" aria-hidden="true" />
           </button>
           {onExpand && (
             <button type="button" onClick={onExpand} aria-label="Pantalla completa" className="tool-btn">
-              <Expand className="size-4" />
+              <Expand className="size-4" aria-hidden="true" />
             </button>
           )}
         </div>

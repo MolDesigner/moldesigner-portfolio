@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FlaskConical, Menu, Moon, Sun, X } from 'lucide-react'
+import { MEDIA, gsap, useGSAP } from '../lib/motion.js'
 
 const GITHUB_URL = 'https://github.com/MolDesigner'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/%C3%A1ngel-urdez-203253301'
@@ -33,9 +34,9 @@ function LinkedinIcon(props) {
 }
 
 const iconBtn =
-  'rounded-md p-2 text-zinc-400 transition-ui hover:bg-fg/5 hover:text-zinc-100'
+  'inline-flex size-9 items-center justify-center rounded-lg text-zinc-400 transition-ui can-hover:hover:bg-fg/[0.06] can-hover:hover:text-zinc-100'
 
-const THEME_COLOR = { light: '#f8fafc', dark: '#05080f' }
+const THEME_COLOR = { light: '#f6f8fb', dark: '#060a12' }
 
 /* El tema inicial lo fija un script en index.html antes del primer pintado;
    aquí solo se lee y se alterna. La elección se guarda en localStorage. */
@@ -62,7 +63,7 @@ function ThemeToggle() {
       title={next === 'dark' ? 'Modo oscuro' : 'Modo claro'}
       className={iconBtn}
     >
-      {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      {theme === 'dark' ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
     </button>
   )
 }
@@ -93,9 +94,43 @@ function useActiveSection(ids) {
 const SECTION_IDS = NAV_ITEMS.map((item) => item.href.slice(1))
 
 export default function Navbar() {
-  // Menú desplegable para pantallas sin espacio para la barra completa.
+  const headerRef = useRef(null)
+  const progressRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(SECTION_IDS)
+
+  /* Barra de progreso espectral ligada al scroll mediante GSAP ScrollTrigger
+     (scaleX acelerado por GPU; se omite con movimiento reducido). */
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(MEDIA.motion, () => {
+        gsap.fromTo(
+          progressRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.15,
+            },
+          },
+        )
+      })
+    },
+    { scope: headerRef },
+  )
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -110,38 +145,48 @@ export default function Navbar() {
   }, [menuOpen])
 
   return (
-    <header className="sticky top-0 z-50 bg-ink/75 backdrop-blur-xl">
+    <header
+      ref={headerRef}
+      className={`sticky top-0 z-50 bg-ink/82 backdrop-blur-xl transition-[background-color,box-shadow] duration-200 ease-[var(--ease-out)] ${
+        scrolled ? 'shadow-[var(--nav-shadow)]' : ''
+      }`}
+    >
       <a
-        href="#proyectos"
+        href="#contenido-principal"
         className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-4 focus-visible:z-50 focus-visible:rounded-md focus-visible:border focus-visible:border-line focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:text-zinc-100"
       >
         Saltar al contenido
       </a>
-      <nav className="mx-auto flex h-14 max-w-6xl 2xl:max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-2 font-mono text-sm font-medium text-zinc-100">
-          <FlaskConical className="size-4 text-accent" aria-hidden="true" />
-          MolDesigner
+      <nav aria-label="Principal" className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8 2xl:max-w-7xl">
+        <a
+          href="#top"
+          className="group flex items-center gap-2.5 rounded-md py-1 font-mono text-sm font-medium text-zinc-100 transition-ui can-hover:hover:text-accent"
+        >
+          <span className="flex size-7 items-center justify-center rounded-md border border-accent/25 bg-accent/[0.08] transition-ui can-hover:group-hover:border-accent/45">
+            <FlaskConical className="size-3.5 text-accent" aria-hidden="true" />
+          </span>
+          <span translate="no">MolDesigner</span>
         </a>
 
-        {/* Secciones separadas por líneas finas; la actual se ilumina. */}
-        <ul className="hidden items-center divide-x divide-line text-[13px] xl:flex 2xl:text-sm">
+        {/* Secciones separadas con ritmo limpio; la actual se destaca con precisión. */}
+        <ul className="hidden items-center gap-0.5 text-[13px] xl:flex 2xl:text-sm">
           {NAV_ITEMS.map((item) => {
             const current = active === item.href.slice(1)
             return (
-              <li key={item.href} className="px-1">
+              <li key={item.href}>
                 <a
                   href={item.href}
                   aria-current={current ? 'location' : undefined}
-                  className={`relative block rounded-md px-2.5 py-1.5 transition-[color,background-color,box-shadow] duration-300 ease-[var(--ease-out)] 2xl:px-3 ${
+                  className={`relative block rounded-md px-2.5 py-1.5 transition-ui 2xl:px-3 ${
                     current
-                      ? 'bg-accent/10 text-accent shadow-[0_0_18px_-4px_var(--color-accent)]'
-                      : 'text-zinc-400 hover:bg-fg/5 hover:text-zinc-100'
+                      ? 'bg-accent/[0.09] font-medium text-accent'
+                      : 'text-zinc-400 can-hover:hover:bg-fg/[0.05] can-hover:hover:text-zinc-100'
                   }`}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-2.5 -bottom-[9px] h-0.5 rounded-full bg-accent transition-opacity duration-300 ${
+                    className={`absolute inset-x-3 -bottom-[9px] h-[2px] rounded-full bg-accent transition-opacity duration-200 ease-[var(--ease-out)] ${
                       current ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
@@ -167,14 +212,14 @@ export default function Navbar() {
             aria-label={menuOpen ? 'Cerrar el menú' : 'Abrir el menú'}
             className={`${iconBtn} xl:hidden`}
           >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
       {menuOpen && (
-        <nav id="menu-movil" aria-label="Secciones" className="grid-enter border-t border-line xl:hidden">
-          <ul className="mx-auto grid max-w-6xl 2xl:max-w-7xl grid-cols-2 gap-1 px-5 py-3 sm:grid-cols-3 sm:px-8">
+        <nav id="menu-movil" aria-label="Secciones" className="grid-enter border-t border-line bg-surface/95 backdrop-blur-xl xl:hidden">
+          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-1 px-5 py-3 sm:grid-cols-3 sm:px-8 2xl:max-w-7xl">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
@@ -183,8 +228,8 @@ export default function Navbar() {
                   aria-current={active === item.href.slice(1) ? 'location' : undefined}
                   className={`flex min-h-11 items-center rounded-md px-3 text-[15px] transition-ui ${
                     active === item.href.slice(1)
-                      ? 'bg-accent/10 text-accent'
-                      : 'text-zinc-300 hover:bg-fg/5 hover:text-zinc-100'
+                      ? 'bg-accent/10 font-medium text-accent'
+                      : 'text-zinc-300 can-hover:hover:bg-fg/5 can-hover:hover:text-zinc-100'
                   }`}
                 >
                   {item.label}
@@ -194,7 +239,13 @@ export default function Navbar() {
           </ul>
         </nav>
       )}
-      <div className="spectrum-line" aria-hidden="true" />
+      <div className="relative h-px w-full bg-line/70" aria-hidden="true">
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-accent via-accent to-accent-3"
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
     </header>
   )
 }
