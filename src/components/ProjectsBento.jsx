@@ -348,7 +348,7 @@ function Brief({ id, brief, tone }) {
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${active}`}
-        className="slide-enter mt-3 h-[6lh] overflow-y-auto pr-1 text-sm leading-relaxed text-pretty text-zinc-300 [scrollbar-width:thin]"
+        className="grid-enter mt-3 h-[6lh] overflow-y-auto pr-1 text-sm leading-relaxed text-pretty text-zinc-300 [scrollbar-width:thin]"
       >
         {brief[active]}
       </p>
@@ -386,7 +386,7 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
             ease: EASE.out,
             stagger: STAGGER.base,
             clearProps: 'transform',
-            scrollTrigger: { trigger: root.current, start: 'clamp(top 80%)', once: true },
+            scrollTrigger: { trigger: root.current, start: 'clamp(top 75%)', once: true },
           })
         }
       })
@@ -479,9 +479,9 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
       {/* Columna de figura */}
       <div data-slide-col className="flex flex-col lg:col-span-7">
         {model && ghost ? (
-          <div className="viewport aspect-[16/10] w-full lg:aspect-auto lg:flex-1" />
+          <div className="aspect-[16/10] w-full rounded-xl bg-white lg:aspect-auto lg:flex-1" />
         ) : model ? (
-          <Suspense fallback={<div className="viewport aspect-[16/10] w-full lg:aspect-auto lg:flex-1" />}>
+          <Suspense fallback={<div className="aspect-[16/10] w-full rounded-xl bg-white lg:aspect-auto lg:flex-1" />}>
             <ProteinViewer src={model.src} ligand={model.ligand} caption={figureNote} />
           </Suspense>
         ) : (
@@ -489,27 +489,27 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
             type="button"
             onClick={() => onOpen(project, figIndex)}
             aria-label={`Ampliar figura: ${figure.alt}`}
-            className="viewport group/fig relative block aspect-[16/10] w-full rounded-xl border border-line/80 p-3 lg:aspect-auto lg:min-h-0 lg:flex-1"
+            className="group/fig relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-white p-3 lg:aspect-auto lg:min-h-0 lg:flex-1"
           >
             {under && (
               <span
                 key={`${under.src}->${figure.src}`}
                 aria-hidden="true"
                 onAnimationEnd={(event) => event.target === event.currentTarget && onClearUnder?.()}
-                className="swap-out absolute inset-3 flex items-center justify-center"
+                className="swap-out absolute inset-3 flex items-center justify-center bg-white"
               >
                 <img
                   src={under.src}
                   alt=""
                   width={under.width}
                   height={under.height}
-                  className="h-auto max-h-full w-auto max-w-full flex-none rounded-lg border border-line bg-white p-2.5 shadow-sm"
+                  className="h-auto max-h-full w-auto max-w-full flex-none bg-white object-contain"
                 />
               </span>
             )}
             <span
               key={figure.src}
-              className={`absolute inset-3 flex items-center justify-center ${under ? (figDir < 0 ? 'swap-prev' : 'swap-next') : ''}`}
+              className={`absolute inset-3 flex items-center justify-center bg-white ${under ? (figDir < 0 ? 'swap-prev' : 'swap-next') : ''}`}
             >
               <img
                 src={figure.src}
@@ -518,7 +518,7 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
                 height={figure.height}
                 loading="lazy"
                 decoding="async"
-                className="h-auto max-h-full w-auto max-w-full flex-none rounded-lg border border-line bg-white p-2.5 shadow-sm transition-ui can-hover:group-hover/fig:border-accent/45"
+                className="h-auto max-h-full w-auto max-w-full flex-none bg-white object-contain"
               />
             </span>
             <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md border border-line bg-surface/92 px-2.5 py-1 font-mono text-[10px] text-zinc-200 opacity-0 shadow-xs backdrop-blur-sm transition-opacity duration-160 ease-[var(--ease-out)] can-hover:group-hover/fig:opacity-100 group-focus-visible/fig:opacity-100">

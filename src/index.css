@@ -57,6 +57,22 @@
     rgb(5 122 85 / 0.055) 55%,
     transparent
   );
+  --hero-bg-opacity: 0.48;
+  --hero-bg-filter: saturate(1.08) contrast(1.03);
+  --hero-scrim-x: linear-gradient(
+    90deg,
+    var(--color-ink) 0%,
+    rgb(246 248 251 / 0.88) 38%,
+    rgb(246 248 251 / 0.42) 72%,
+    rgb(246 248 251 / 0.56) 100%
+  );
+  --hero-scrim-y: linear-gradient(
+    180deg,
+    rgb(246 248 251 / 0.35) 0%,
+    transparent 24%,
+    transparent 62%,
+    var(--color-ink) 100%
+  );
   --card-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
     0 1px 2px rgb(11 19 36 / 0.045),
@@ -106,6 +122,22 @@
     rgb(56 210 255 / 0.14),
     rgb(78 240 142 / 0.065) 55%,
     transparent
+  );
+  --hero-bg-opacity: 0.36;
+  --hero-bg-filter: invert(0.95) hue-rotate(178deg) saturate(1.35) contrast(1.08);
+  --hero-scrim-x: linear-gradient(
+    90deg,
+    var(--color-ink) 0%,
+    rgb(6 10 18 / 0.86) 38%,
+    rgb(6 10 18 / 0.44) 72%,
+    rgb(6 10 18 / 0.6) 100%
+  );
+  --hero-scrim-y: linear-gradient(
+    180deg,
+    rgb(6 10 18 / 0.45) 0%,
+    transparent 24%,
+    transparent 62%,
+    var(--color-ink) 100%
   );
   --card-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.05),
@@ -336,38 +368,38 @@ p a:active {
 /* En táctil, un toque dispara :hover y deja el estado pegado. */
 @custom-variant can-hover (@media (hover: hover) and (pointer: fine));
 
-/* Entradas interrumpibles con @starting-style y sutil desenfoque óptico (2 px)
-   para fundir el cambio de texto sin doble exposición. */
+/* Entradas con @starting-style: transiciones, no keyframes, para que se puedan
+   interrumpir y reorientar a mitad de camino. Al cambiar de diapositiva o de
+   filtro rápido, una keyframe reiniciaría desde cero. */
+
+/* Diapositiva del carrusel: se repite decenas de veces por visita, así que
+   el movimiento es mínimo y corto. */
 @utility slide-enter {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
   transition:
-    opacity 220ms var(--ease-out),
-    transform 220ms var(--ease-out),
-    filter 220ms var(--ease-out);
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(5px);
-    filter: blur(2px);
+    transform: translateY(6px);
   }
 }
 
+/* Contenido de la rejilla al cambiar de filtro: solo opacidad, sin escalonado.
+   Con 35 tarjetas, un stagger de 50 ms tardaría 1.75 s en terminar. */
 @utility grid-enter {
   opacity: 1;
-  filter: blur(0);
-  transition:
-    opacity 190ms var(--ease-out),
-    filter 190ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
-    filter: blur(1.5px);
   }
 }
 
-/* Modal: entrada firme desde scale(0.96), nunca desde scale(0). */
+/* Modal: el fondo atenúa y el panel entra desde scale(0.96).
+   Nunca desde scale(0): nada en el mundo real aparece de la nada. */
 @utility modal-backdrop {
   opacity: 1;
   transition: opacity 220ms var(--ease-out);
@@ -390,14 +422,17 @@ p a:active {
   }
 }
 
-/* Cambio de figura en Proyectos: cortina diagonal ágil y precisa (480 ms). */
+/* Cambio de imagen en los carruseles: una cortina diagonal descubre la imagen
+   nueva sobre la anterior mientras se asienta desde un leve acercamiento.
+   Solo clip-path, transform y opacity (compuestos por GPU). `swap-next`
+   descubre de derecha a izquierda (avanzar) y `swap-prev` al revés. */
 @keyframes swap-next {
   from {
-    opacity: 0.4;
+    opacity: 0.35;
     clip-path: polygon(100% 0, 100% 0, 100% 100%, 112% 100%);
-    transform: scale(1.03);
+    transform: scale(1.06);
   }
-  55% {
+  60% {
     opacity: 1;
   }
   to {
@@ -409,11 +444,11 @@ p a:active {
 
 @keyframes swap-prev {
   from {
-    opacity: 0.4;
+    opacity: 0.35;
     clip-path: polygon(-12% 0, 0 0, 0 100%, 0 100%);
-    transform: scale(1.03);
+    transform: scale(1.06);
   }
-  55% {
+  60% {
     opacity: 1;
   }
   to {
@@ -423,6 +458,8 @@ p a:active {
   }
 }
 
+/* La imagen anterior se desvanece mientras la nueva entra: nunca se queda de
+   fondo. `forwards` la deja invisible al terminar. */
 @keyframes swap-out {
   from {
     opacity: 1;
@@ -430,24 +467,26 @@ p a:active {
   }
   to {
     opacity: 0;
-    transform: scale(0.975);
+    transform: scale(0.97);
   }
 }
 
 @utility swap-out {
-  animation: swap-out 360ms var(--ease-soft) forwards;
+  animation: swap-out 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @utility swap-next {
-  animation: swap-next 480ms var(--ease-soft) both;
+  animation: swap-next 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @utility swap-prev {
-  animation: swap-prev 480ms var(--ease-soft) both;
+  animation: swap-prev 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Deslizamiento sincronizado para carruseles: ágil (420–460 ms) con salida
-   rápida y asentamiento limpio, solo en transform compuesto por GPU. */
+/* Deslizamiento homogéneo: la pieza saliente y la entrante se mueven juntas,
+   a la misma velocidad y con una curva simétrica (arranca y frena suave),
+   como un carrete. Solo transform. Vertical para carteles, horizontal para
+   fotos y el carrusel de «Sobre mí». `both` deja cada pieza en su sitio final. */
 @keyframes slide-in-up {
   from {
     transform: translateY(100%);
@@ -514,60 +553,58 @@ p a:active {
 }
 
 @utility slide-in-up {
-  animation: slide-in-up 460ms var(--ease-soft) both;
+  animation: slide-in-up 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-out-up {
-  animation: slide-out-up 460ms var(--ease-soft) both;
+  animation: slide-out-up 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-in-down {
-  animation: slide-in-down 460ms var(--ease-soft) both;
+  animation: slide-in-down 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-out-down {
-  animation: slide-out-down 460ms var(--ease-soft) both;
+  animation: slide-out-down 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-in-left {
-  animation: slide-in-left 420ms var(--ease-soft) both;
+  animation: slide-in-left 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-out-left {
-  animation: slide-out-left 420ms var(--ease-soft) both;
+  animation: slide-out-left 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-in-right {
-  animation: slide-in-right 420ms var(--ease-soft) both;
+  animation: slide-in-right 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility slide-out-right {
-  animation: slide-out-right 420ms var(--ease-soft) both;
+  animation: slide-out-right 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
-/* Certificados: fundido con profundidad sutil y máscara óptica de 2 px. */
+/* Certificados: fundido con profundidad. El saliente se aleja (se encoge y
+   se desvanece) mientras el entrante se acerca hasta su tamaño. Ambos a la
+   vez, con la misma curva simétrica: homogéneo, pero distinto del deslizar. */
 @keyframes cert-in {
   from {
     opacity: 0;
-    transform: scale(1.03);
-    filter: blur(2px);
+    transform: scale(1.08);
   }
   to {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
 }
 @keyframes cert-out {
   from {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
   to {
     opacity: 0;
-    transform: scale(0.96);
-    filter: blur(2px);
+    transform: scale(0.9);
   }
 }
 @utility cert-in {
-  animation: cert-in 460ms var(--ease-soft) both;
+  animation: cert-in 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @utility cert-out {
-  animation: cert-out 460ms var(--ease-soft) both;
+  animation: cert-out 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 @keyframes autoplay-progress {

@@ -52,7 +52,7 @@ export default function ProteinViewer({ src, ligand, caption }) {
         const data = await response.text()
         if (cancelled) return
         const $3Dmol = lib.createViewer ? lib : lib.default
-        const viewer = $3Dmol.createViewer(host, { backgroundColor: '#03060b', backgroundAlpha: 0, antialias: true })
+        const viewer = $3Dmol.createViewer(host, { backgroundColor: '#ffffff', backgroundAlpha: 1, antialias: true })
         viewer.addModel(data, 'pdb')
         // Proteína como cinta tenue de contexto; el sitio de unión en detalle.
         viewer.setStyle({}, { cartoon: { color: 'spectrum', opacity: 0.55 } })
@@ -116,27 +116,27 @@ export default function ProteinViewer({ src, ligand, caption }) {
 
   return (
     <div className="flex flex-col lg:min-h-0 lg:flex-1">
-      <div className="viewport relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
-        <div ref={hostRef} className="absolute inset-0" aria-label={caption} role="img" />
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white lg:aspect-auto lg:min-h-0 lg:flex-1">
+        <div ref={hostRef} className="absolute inset-0 bg-white" aria-label={caption} role="img" />
         {status !== 'ready' && (
-          <p className="absolute inset-0 flex items-center justify-center font-mono text-xs text-zinc-500">
+          <p className="absolute inset-0 flex items-center justify-center font-mono text-xs text-slate-600">
             {status === 'error' ? 'No se pudo cargar la estructura.' : 'Cargando estructura…'}
           </p>
         )}
         <div className="absolute top-3 right-3 flex gap-1.5">
-          <button type="button" onClick={toggleSpin} aria-label={spinning ? 'Pausar giro' : 'Girar'} className="tool-btn bg-surface/80 backdrop-blur-md">
+          <button type="button" onClick={toggleSpin} aria-label={spinning ? 'Pausar giro' : 'Girar'} className="tool-btn bg-surface/85 backdrop-blur-md">
             {spinning ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
           </button>
           {ligand && (
-            <button type="button" onClick={focusLigand} aria-label="Volver al sitio de unión" title="Volver al sitio de unión" className="tool-btn bg-surface/80 backdrop-blur-md">
+            <button type="button" onClick={focusLigand} aria-label="Volver al sitio de unión" title="Volver al sitio de unión" className="tool-btn bg-surface/85 backdrop-blur-md">
               <Crosshair className="size-4" aria-hidden="true" />
             </button>
           )}
-          <button type="button" onClick={reset} aria-label="Ver la proteína completa" title="Ver la proteína completa" className="tool-btn bg-surface/80 backdrop-blur-md">
+          <button type="button" onClick={reset} aria-label="Ver la proteína completa" title="Ver la proteína completa" className="tool-btn bg-surface/85 backdrop-blur-md">
             <RotateCcw className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <p className="pointer-events-none absolute bottom-3 left-3 hidden font-mono text-[10px] text-zinc-500 sm:block">
+        <p className="pointer-events-none absolute bottom-3 left-3 hidden font-mono text-[10px] text-slate-600 sm:block">
           Arrastra para rotar · Ctrl + rueda para acercar
         </p>
       </div>

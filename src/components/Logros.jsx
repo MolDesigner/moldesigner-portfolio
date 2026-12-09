@@ -51,7 +51,7 @@ function AwardShowcase({ items, active, setActive, onExpand }) {
           />
         </div>
       </div>
-      <div key={`${item.id}-info`} className="slide-enter flex flex-col lg:col-span-4">
+      <div key={`${item.id}-info`} className="grid-enter flex flex-col lg:col-span-4">
         <p className="font-mono text-[11px] text-accent tabular-nums">
           Premio · {item.year}
         </p>

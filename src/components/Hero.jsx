@@ -34,9 +34,9 @@ function LinkedinIcon(props) {
 export default function Hero() {
   const root = useRef(null)
 
-  /* Una sola coreografía de apertura: el texto entra escalonado de arriba abajo,
-     el retrato se revela con clip-path y un asentamiento fotográfico sutil, y
-     las tres áreas de enfoque cierran la entrada. */
+  /* Una sola secuencia al cargar: el texto entra escalonado de arriba abajo,
+     la foto se revela con clip-path y las áreas cierran la frase. Con
+     movimiento reducido no se mueve nada y todo aparece en su lugar. */
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
@@ -44,27 +44,32 @@ export default function Hero() {
         const tl = gsap.timeline({ defaults: { ease: EASE.out, duration: DUR.enter } })
         tl.fromTo(
           '[data-hero="text"]',
-          { y: 14, autoAlpha: 0 },
+          { y: 16, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, stagger: STAGGER.base, clearProps: 'transform' },
         )
           .fromTo(
             '[data-hero="photo"]',
             { clipPath: 'inset(100% 0% 0% 0%)' },
             { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.reveal, clearProps: 'clipPath' },
-            0.1,
-          )
-          .fromTo(
-            '[data-hero="photo-img"]',
-            { scale: 1.05 },
-            { scale: 1, duration: DUR.reveal + 0.14, ease: EASE.soft, clearProps: 'transform' },
-            0.1,
+            0.12,
           )
           .fromTo(
             '[data-hero="area"]',
             { y: 12, autoAlpha: 0 },
             { y: 0, autoAlpha: 1, stagger: STAGGER.tight, clearProps: 'transform' },
-            '-=0.36',
+            '-=0.35',
           )
+
+        gsap.to('[data-hero="bg"]', {
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
       })
     },
     { scope: root },
@@ -72,12 +77,29 @@ export default function Hero() {
 
   return (
     <section ref={root} id="top" className="relative overflow-hidden">
-      {/* Fondo atmosférico: retícula tenue + halo espectral que sigue el tema. */}
+      {/* Fondo de headline: ilustración de redes neuronales en degradado suave,
+          adaptada al modo claro y al modo oscuro con velos de legibilidad. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          data-hero="bg"
+          src="/images/hero-neural-bg.webp"
+          alt=""
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
+          className="h-[112%] w-full -translate-y-[4%] object-cover object-right select-none"
+          style={{ opacity: 'var(--hero-bg-opacity)', filter: 'var(--hero-bg-filter)' }}
+        />
+        <div className="absolute inset-0" style={{ background: 'var(--hero-scrim-x)' }} />
+        <div className="absolute inset-0" style={{ background: 'var(--hero-scrim-y)' }} />
+      </div>
+      {/* Retícula atmosférica original que parpadea muy tenue, adaptada a ambos temas. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_70%_0%,black,transparent_75%)]"
       >
-        <FlickeringGrid />
+        <FlickeringGrid maxOpacity={0.12} />
       </div>
       <div
         aria-hidden="true"

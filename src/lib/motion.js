@@ -5,8 +5,9 @@ import { useGSAP } from '@gsap/react'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, CustomEase)
 
-/* Recalcular ScrollTrigger cuando el documento cambia de altura (imágenes
-   diferidas, visor 3D, pestañas) o cuando terminan de cargar las fuentes. */
+/* Las imágenes diferidas, el visor 3D, un cambio de pestaña o la carga de
+   fuentes alteran la altura de la página después de calcular los disparadores.
+   Recalcularlos evita entradas que nunca se activan. */
 if (typeof window !== 'undefined') {
   if ('ResizeObserver' in window) {
     let pending = 0
@@ -20,35 +21,41 @@ if (typeof window !== 'undefined') {
   }
 }
 
-/* Curvas compartidas: alineadas con --ease-out, --ease-in-out y --ease-soft
-   de index.css para que GSAP y CSS se sientan como un único sistema. */
+/* Curvas compartidas: las mismas que --ease-out y --ease-in-out de index.css,
+   para que GSAP y las transiciones CSS se sientan como un solo sistema. */
 export const EASE = {
+  // Las salidas también usan ease-out: ease-in hace que la interfaz se sienta lenta.
   out: CustomEase.create('ui-out', '0.23,1,0.32,1'),
   inOut: CustomEase.create('ui-in-out', '0.77,0,0.175,1'),
-  soft: CustomEase.create('ui-soft', '0.22,1,0.36,1'),
+  // Para contenido que entra al hacer scroll: arranca firme y frena muy
+  // despacio, así la llegada se siente suave y no un golpe.
+  soft: CustomEase.create('ui-soft', '0.16,1,0.3,1'),
 }
 
-/* Duraciones en segundos: entradas firmes y contenidas, nunca pesadas. */
+/* Duraciones en segundos. Interacciones por debajo de 300 ms; las entradas de
+   contenido al hacer scroll pueden ser más largas porque ocurren una sola vez. */
 export const DUR = {
-  exit: 0.16,
-  swap: 0.42,
-  enter: 0.52,
-  reveal: 0.62,
-  scroll: 0.64,
+  exit: 0.18,
+  swap: 0.5,
+  enter: 0.6,
+  reveal: 0.65,
+  scroll: 0.9,
   fade: 0.15,
 }
 
-export const STAGGER = { tight: 0.045, base: 0.06 }
+export const STAGGER = { tight: 0.05, base: 0.07 }
 
-/* Fuente única de verdad para movimiento reducido. */
+/* Una sola fuente de verdad para movimiento reducido: dentro de `motion`
+   va la coreografía completa; dentro de `reduce`, solo opacidad corta. */
 export const MEDIA = {
   motion: '(prefers-reduced-motion: no-preference)',
   reduce: '(prefers-reduced-motion: reduce)',
 }
 
-/* Entradas sutiles al hacer scroll para elementos con `data-reveal` dentro de
-   `scope`. ScrollTrigger.batch agrupa elementos visibles simultáneamente con
-   un escalonado corto (60 ms) que no retrasa la lectura. */
+/* Entradas suaves al hacer scroll para todo lo marcado con `data-reveal`
+   dentro de `scope`. ScrollTrigger.batch agrupa lo que entra a la vez para
+   escalonarlo como un solo gesto; cada elemento se anima una única vez.
+   Con movimiento reducido no se oculta nada. */
 export function useReveal(scope) {
   useGSAP(
     () => {
@@ -56,19 +63,22 @@ export function useReveal(scope) {
       mm.add(MEDIA.motion, () => {
         const items = gsap.utils.toArray('[data-reveal]', scope.current)
         if (!items.length) return
-        gsap.set(items, { y: 16, autoAlpha: 0 })
+        gsap.set(items, { y: 24, autoAlpha: 0 })
         ScrollTrigger.batch(items, {
-          start: 'clamp(top 92%)',
+          // Se activa apenas el elemento asoma: el contenido va apareciendo
+          // mientras se baja, nunca de golpe ni después de haber pasado.
+          // clamp(): lo que está al final de la página también se activa,
+          // aunque nunca llegue al 94 % de la pantalla.
+          start: 'clamp(top 94%)',
           once: true,
-          interval: 0.07,
-          batchMax: 6,
+          interval: 0.08,
           onEnter: (batch) =>
             gsap.to(batch, {
               y: 0,
               autoAlpha: 1,
               duration: DUR.scroll,
               ease: EASE.soft,
-              stagger: STAGGER.base,
+              stagger: 0.09,
               overwrite: true,
               clearProps: 'transform',
             }),

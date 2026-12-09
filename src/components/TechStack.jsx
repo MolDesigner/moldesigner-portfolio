@@ -99,7 +99,7 @@ export default function TechStack() {
       mm.add(MEDIA.motion, () => {
         const tl = gsap.timeline({
           defaults: { ease: EASE.out },
-          scrollTrigger: { trigger: '[data-stack="rail-wrap"]', start: 'clamp(top 82%)', once: true },
+          scrollTrigger: { trigger: '[data-stack="rail-wrap"]', start: 'clamp(top 78%)', once: true },
         })
         tl.fromTo(
           '[data-stack="rail"]',
@@ -108,8 +108,8 @@ export default function TechStack() {
         )
           .fromTo(
             '[data-stack="stage"]',
-            { y: 16, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: DUR.enter, stagger: 0.08, clearProps: 'transform' },
+            { y: 18, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: DUR.enter, stagger: 0.11, clearProps: 'transform' },
             0.08,
           )
       })
