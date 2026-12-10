@@ -22,7 +22,7 @@ function useDocTheme() {
   return theme
 }
 
-export default function ThreeCover({ scene, heightClass = 'h-[340px] sm:h-[380px]', showControls = true }) {
+export default function ThreeCover({ scene, heightClass = 'h-[340px] sm:h-[380px]', showControls = true, showDetails = true, onTourComplete }) {
   const theme = useDocTheme()
   const [loaded, setLoaded] = useState(null)
   const mod = loaded?.scene === scene ? loaded.mod : null
@@ -53,6 +53,8 @@ export default function ThreeCover({ scene, heightClass = 'h-[340px] sm:h-[380px
       theme={theme}
       heightClass={heightClass}
       showControls={showControls}
+      showDetails={showDetails}
+      onTourComplete={onTourComplete}
     />
   )
 }

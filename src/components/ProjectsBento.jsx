@@ -6,6 +6,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, Box, Dna, FileText, 
 const IMG = '/images/projects'
 const AUTOPLAY_MS = 4500
 const AUTOPLAY_MODEL_MS = 9000
+// Portada 3D: se avanza al terminar su recorrido guiado; este tope solo cubre
+// el caso de que el recorrido se detenga (interacción o movimiento reducido).
+const AUTOPLAY_TOUR_AFTER_MS = 700
+const AUTOPLAY_TOUR_FALLBACK_MS = 75000
 const DOC = '/docs/proyectos'
 
 const ProteinViewer = lazy(() => import('./ProteinViewer.jsx'))
@@ -382,7 +386,7 @@ const PdfBadge = ({ className = '' }) => (
 /* `direction`: 1 si se avanzó, −1 si se retrocedió, 0 en la carga inicial.
    En la carga inicial, las métricas aparecen escalonadas la primera vez que
    la tarjeta entra en pantalla. */
-function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSelectFig, onClearUnder, ghost = false }) {
+function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSelectFig, onClearUnder, onTourComplete, ghost = false }) {
   const { id, period, label, title, summary, brief, metrics, tags, icon: Icon, tone, accent, link, publication, figureNote } = project
   const views = getViews(project)
   const view = views[figIndex] ?? views[0]
@@ -499,7 +503,7 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
           <div className="h-[460px] w-full rounded-xl border border-line bg-surface-2 sm:h-[500px]" />
         ) : view.kind === '3d' ? (
           <Suspense fallback={<div className="h-[460px] w-full rounded-xl border border-line bg-surface-2 sm:h-[500px]" />}>
-            <ThreeCover key={view.scene} scene={view.scene} />
+            <ThreeCover key={view.scene} scene={view.scene} showDetails={false} onTourComplete={onTourComplete} />
           </Suspense>
         ) : view.kind === 'pdb' ? (
           <Suspense fallback={<div className="aspect-[16/10] w-full rounded-xl bg-white lg:aspect-auto lg:flex-1" />}>
@@ -823,7 +827,23 @@ export default function ProjectsBento() {
   const [retry, setRetry] = useState(0)
   const running = !paused && !engaged && inView && !pageHidden && !lightbox
   const views = getViews(project)
-  const dwell = views[figIndex]?.kind === 'img' ? AUTOPLAY_MS : AUTOPLAY_MODEL_MS
+  const viewKey = `${current}-${figIndex}`
+  const figIndexRef = useRef(figIndex)
+  useEffect(() => {
+    figIndexRef.current = figIndex
+  }, [figIndex])
+  const [tourDoneKey, setTourDoneKey] = useState(null)
+  const onTourComplete = useCallback(() => setTourDoneKey(`${currentRef.current}-${figIndexRef.current}`), [])
+  const viewKind = views[figIndex]?.kind
+  const waitingTour = viewKind === '3d' && tourDoneKey !== viewKey
+  const dwell =
+    viewKind === 'img'
+      ? AUTOPLAY_MS
+      : viewKind === '3d'
+        ? waitingTour
+          ? AUTOPLAY_TOUR_FALLBACK_MS
+          : AUTOPLAY_TOUR_AFTER_MS
+        : AUTOPLAY_MODEL_MS
 
   useEffect(() => {
     const el = stage.current
@@ -948,17 +968,19 @@ export default function ProjectsBento() {
                 figDir={figDir}
                 onSelectFig={showFig}
                 onClearUnder={() => setUnderIndex(null)}
+                onTourComplete={onTourComplete}
               />
             </div>
           </div>
         </div>
 
-        {/* Progreso del ciclo actual: transform scaleX, nunca width. */}
+        {/* Progreso del ciclo actual: transform scaleX, nunca width. Mientras una
+            portada 3D hace su recorrido, el progreso lo muestra el propio modelo. */}
         <div aria-hidden="true" className="mx-auto mt-5 h-px w-44 overflow-hidden rounded-full bg-zinc-800">
           <div
-            key={`${current}-${figIndex}-${running}`}
-            className={`h-full origin-left bg-accent transition-opacity duration-200 ${running ? 'opacity-100' : 'opacity-0'}`}
-            style={running ? { animation: `autoplay-progress ${dwell}ms linear forwards` } : { transform: 'scaleX(0)' }}
+            key={`${current}-${figIndex}-${running}-${waitingTour}`}
+            className={`h-full origin-left bg-accent transition-opacity duration-200 ${running && !waitingTour ? 'opacity-100' : 'opacity-0'}`}
+            style={running && !waitingTour ? { animation: `autoplay-progress ${dwell}ms linear forwards` } : { transform: 'scaleX(0)' }}
           />
         </div>
 

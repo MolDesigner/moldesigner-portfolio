@@ -19,7 +19,7 @@ export const MODEL_META = {
   description:
     'Bloque Transformer decodificador en 3D: transforma la pregunta "¿Qué es un LLM?" en vectores de embedding con codificación posicional sinusoidal PE(pos,2i), cruza el contexto en 4 cabezas paralelas Q·K·V con puente residual Add & Norm 1, procesa cada representación en una red MLP de expansión 4× con Add & Norm 2, selecciona el siguiente token mediante proyección lineal y Softmax, y lanza cada palabra al aire en tipografía 3D flotante realimentada al inicio.',
   camera: {
-    position: [4.4, 4.9, 17.2],
+    position: [11.11, 5.58, 13.8],
     target: [0.42, 0.12, 0],
     fov: 26,
   },

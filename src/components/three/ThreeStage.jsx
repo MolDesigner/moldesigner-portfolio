@@ -45,7 +45,13 @@ export default function ThreeStage({
   heightClass = 'h-[440px] sm:h-[500px]',
   showControls = true,
   autoTour = true,
+  showDetails = true,
+  onTourComplete,
 }) {
+  const onTourCompleteRef = useRef(onTourComplete)
+  useEffect(() => {
+    onTourCompleteRef.current = onTourComplete
+  }, [onTourComplete])
   const containerRef = useRef(null)
   const [webglFailed, setWebglFailed] = useState(false)
   const [explodeTarget, setExplodeTarget] = useState(0)
@@ -177,6 +183,8 @@ export default function ThreeStage({
     const step = steps[safeStepIndex]
     const holdMs = step?.isOverview ? OVERVIEW_HOLD_MS : MODULE_HOLD_MS
     const timer = setTimeout(() => {
+      // Al cerrar la vista general se completó un recorrido entero.
+      if (step?.isOverview) onTourCompleteRef.current?.()
       setStepIndex((prev) => (prev + 1) % totalSteps)
     }, holdMs)
     return () => clearTimeout(timer)
@@ -1105,6 +1113,7 @@ export default function ThreeStage({
             </div>
           </div>
 
+          {showDetails && (
           <div
             className={`mt-3 border-t pt-3 ${
               expanded ? '' : 'min-h-[188px] sm:min-h-[148px]'
@@ -1193,6 +1202,7 @@ export default function ThreeStage({
               </>
             )}
           </div>
+          )}
         </div>
 
         {/* Precision Controls Bar */}

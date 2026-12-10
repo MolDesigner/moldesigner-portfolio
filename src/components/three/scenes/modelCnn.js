@@ -19,7 +19,7 @@ export const MODEL_META = {
   description:
     'Una CNN entrenada desde cero (4.78 M parámetros) clasifica 13 tipos de células sanguíneas: filtros 3×3 extraen bordes, texturas y formas; ReLU y MaxPool las condensan; una capa densa y Softmax emiten la probabilidad por clase.',
   camera: {
-    position: [5.2, 5.8, 16.2],
+    position: [10.77, 5.27, 13.52],
     target: [0.3, -0.08, 0],
     fov: 26,
   },

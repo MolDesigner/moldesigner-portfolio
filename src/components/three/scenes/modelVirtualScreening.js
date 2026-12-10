@@ -20,7 +20,7 @@ export const MODEL_META = {
   description:
     'Embudo de cribado virtual de cinco etapas: cada filtro es más costoso y más físico que el anterior. Se parte de millones de moléculas y se termina con pocos leads con afinidad (ΔG_bind), estabilidad dinámica y cinética calculadas.',
   camera: {
-    position: [6.4, 6.0, 19.2],
+    position: [12.66, 6.23, 15.85],
     target: [0.38, -0.04, 0],
     fov: 26,
   },

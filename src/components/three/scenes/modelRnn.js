@@ -20,7 +20,7 @@ export const MODEL_META = {
   description:
     'Celda LSTM autoregresiva esculpida como instrumento óptico: los tokens x_t atraviesan tres compuertas (f_t, i_t, o_t) enlazadas a la autopista de vidrio c_t y al bucle h_t, liberando cada carácter SMILES en vuelo libre hacia una lista flotante de 5 fármacos ChEMBL mientras su conformación CPK 3D se ensambla átomo por átomo.',
   camera: {
-    position: [0.1, 2.35, 15.6],
+    position: [9.31, 4.88, 11.88],
     target: [0.1, 0.18, 0.0],
     fov: 27,
   },
