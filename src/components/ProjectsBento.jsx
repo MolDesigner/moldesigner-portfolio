@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { DUR, EASE, MEDIA, STAGGER, gsap, useGSAP, useReveal } from '../lib/motion.js'
 import useExitClose from '../hooks/useExitClose.js'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, FileText, FlaskConical, Maximize2, Pause, Play, Microscope, Network, Pill, ScanSearch, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, Box, Dna, FileText, FlaskConical, Maximize2, Pause, Play, Microscope, Network, Pill, ScanSearch, Sparkles, X } from 'lucide-react'
 
 const IMG = '/images/projects'
 const AUTOPLAY_MS = 4500
@@ -9,10 +9,21 @@ const AUTOPLAY_MODEL_MS = 9000
 const DOC = '/docs/proyectos'
 
 const ProteinViewer = lazy(() => import('./ProteinViewer.jsx'))
+const ThreeCover = lazy(() => import('./three/ThreeCover.jsx'))
+
+/* Vistas de la columna de figura, en orden: portada 3D, visor PDB y figuras. */
+function getViews(project) {
+  const views = []
+  if (project.cover3d) views.push({ kind: '3d', key: '3d', ...project.cover3d })
+  if (project.model) views.push({ kind: 'pdb', key: 'pdb', model: project.model })
+  project.figures.forEach((fig, i) => views.push({ kind: 'img', key: fig.src, fig, i }))
+  return views
+}
 
 const PROJECTS = [
   {
     id: 'antibacterial',
+    cover3d: { scene: 'dmpnn', note: 'Modelo 3D interactivo de la D-MPNN: la fluoresceína como grafo molecular, el paso de mensajes dirigido entre enlaces y la predicción multitarea.' },
     period: '2026 · en curso',
     label: 'Tesis de Maestría',
     title: 'Descubrimiento de nuevos fármacos antibacterianos empleando IA',
@@ -58,6 +69,7 @@ const PROJECTS = [
   },
   {
     id: 'blood-cells',
+    cover3d: { scene: 'cnn', note: 'Modelo 3D interactivo de la CNN: una célula de 16 × 16 píxeles atraviesa los bloques convolucionales hasta la clasificación.' },
     period: '2026',
     label: 'Visión por computadora · Maestría en IA',
     title: 'Clasificación de Células Sanguíneas Periféricas mediante Redes Neuronales Convolucionales',
@@ -162,6 +174,7 @@ const PROJECTS = [
   },
   {
     id: 'moses',
+    cover3d: { scene: 'rnn', note: 'Modelo 3D interactivo de la LSTM: generación de SMILES token a token y ensamblaje 3D de fármacos de ChEMBL.' },
     period: '2026',
     label: 'Modelos generativos · Maestría en IA',
     title: 'Generación de novo de Estructuras Moleculares mediante Redes Neuronales Recurrentes',
@@ -221,6 +234,7 @@ const PROJECTS = [
   },
   {
     id: 'mrp4',
+    cover3d: { scene: 'screening', note: 'Modelo 3D interactivo del cribado virtual: acoplamiento molecular, dinámica molecular, metadinámica y podio de candidatos.' },
     period: '2024 – 2026',
     label: 'Tesis de Licenciatura',
     title: 'Identificación in silico de potenciales inhibidores de MRP4/ABCC4 para el tratamiento de la leucemia linfoblástica aguda',
@@ -369,9 +383,12 @@ const PdfBadge = ({ className = '' }) => (
    En la carga inicial, las métricas aparecen escalonadas la primera vez que
    la tarjeta entra en pantalla. */
 function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSelectFig, onClearUnder, ghost = false }) {
-  const { id, period, label, title, summary, brief, metrics, tags, icon: Icon, tone, accent, link, publication, figures, figureNote, model } = project
-  const figure = figures[figIndex] ?? figures[0]
-  const under = underIndex != null && underIndex !== figIndex ? figures[underIndex] : null
+  const { id, period, label, title, summary, brief, metrics, tags, icon: Icon, tone, accent, link, publication, figureNote } = project
+  const views = getViews(project)
+  const view = views[figIndex] ?? views[0]
+  const viewUnder = underIndex != null && underIndex !== figIndex ? views[underIndex] : null
+  const figure = view.kind === 'img' ? view.fig : null
+  const under = figure && viewUnder?.kind === 'img' ? viewUnder.fig : null
   const root = useRef(null)
 
   useGSAP(
@@ -397,7 +414,7 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
   return (
     <article
       ref={root}
-      className="hud relative grid grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:min-h-[472px] lg:grid-cols-12 lg:gap-10"
+      className="hud relative grid h-full grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:min-h-[472px] lg:grid-cols-12 lg:gap-10"
     >
       {/* Línea superior discreta con el tono de cada proyecto */}
       <div
@@ -476,18 +493,22 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
         </ul>
       </div>
 
-      {/* Columna de figura */}
-      <div data-slide-col className="flex flex-col lg:col-span-7">
-        {model && ghost ? (
-          <div className="aspect-[16/10] w-full rounded-xl bg-white lg:aspect-auto lg:flex-1" />
-        ) : model ? (
+      {/* Columna de figura: portada 3D interactiva, visor PDB y figuras */}
+      <div data-slide-col className="flex min-w-0 flex-col lg:col-span-7">
+        {view.kind !== 'img' && ghost ? (
+          <div className="h-[460px] w-full rounded-xl border border-line bg-surface-2 sm:h-[500px]" />
+        ) : view.kind === '3d' ? (
+          <Suspense fallback={<div className="h-[460px] w-full rounded-xl border border-line bg-surface-2 sm:h-[500px]" />}>
+            <ThreeCover key={view.scene} scene={view.scene} />
+          </Suspense>
+        ) : view.kind === 'pdb' ? (
           <Suspense fallback={<div className="aspect-[16/10] w-full rounded-xl bg-white lg:aspect-auto lg:flex-1" />}>
-            <ProteinViewer src={model.src} ligand={model.ligand} caption={figureNote} />
+            <ProteinViewer src={view.model.src} ligand={view.model.ligand} caption={figureNote} />
           </Suspense>
         ) : (
           <button
             type="button"
-            onClick={() => onOpen(project, figIndex)}
+            onClick={() => onOpen(project, view.i)}
             aria-label={`Ampliar figura: ${figure.alt}`}
             className="group/fig relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-white p-3 lg:aspect-auto lg:min-h-0 lg:flex-1"
           >
@@ -530,34 +551,44 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
 
         <div className="mt-4 flex h-11 items-center justify-between gap-4">
           <p className="flex min-w-0 items-center gap-2 text-[11px] leading-snug text-zinc-500">
-            {!model && figure.pdf && <PdfBadge className="shrink-0 border border-line" />}
-            <span className="line-clamp-2">{model ? figureNote : figure.alt}</span>
+            {figure?.pdf && <PdfBadge className="shrink-0 border border-line" />}
+            <span className="line-clamp-2">{view.kind === '3d' ? view.note : view.kind === 'pdb' ? figureNote : figure.alt}</span>
           </p>
-          {figures.length > 1 && (
+          {views.length > 1 && (
             <div className="flex shrink-0 gap-1.5">
-              {figures.map((item, index) => (
+              {views.map((item, index) => (
                 <button
-                  key={item.src}
+                  key={item.key}
                   type="button"
                   onClick={() => onSelectFig(index)}
-                  aria-label={`Mostrar figura ${index + 1}: ${item.alt}`}
+                  aria-label={item.kind === 'img' ? `Mostrar figura ${item.i + 1}: ${item.fig.alt}` : item.kind === '3d' ? 'Mostrar el modelo 3D interactivo' : 'Mostrar la estructura de la proteína'}
                   aria-pressed={index === figIndex}
-                  className={`relative size-10 overflow-hidden rounded-md border bg-white transition-ui ${
+                  className={`relative flex size-10 items-center justify-center overflow-hidden rounded-md border transition-ui ${
+                    item.kind === 'img' ? 'bg-white' : 'bg-surface-2'
+                  } ${
                     index === figIndex
                       ? 'border-accent ring-2 ring-accent/25'
                       : 'border-line opacity-65 can-hover:hover:opacity-100'
                   }`}
                 >
-                  {item.pdf && <PdfBadge className="absolute right-0 bottom-0 z-10 rounded-none px-1 text-[8px]" />}
-                  <img
-                    src={item.src}
-                    alt=""
-                    width={40}
-                    height={40}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
+                  {item.kind === 'img' ? (
+                    <>
+                      {item.fig.pdf && <PdfBadge className="absolute right-0 bottom-0 z-10 rounded-none px-1 text-[8px]" />}
+                      <img
+                        src={item.fig.src}
+                        alt=""
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </>
+                  ) : item.kind === '3d' ? (
+                    <Box className={`size-4 ${tone}`} aria-hidden="true" />
+                  ) : (
+                    <Dna className={`size-4 ${tone}`} aria-hidden="true" />
+                  )}
                 </button>
               ))}
             </div>
@@ -684,6 +715,35 @@ export default function ProjectsBento() {
 
   const total = PROJECTS.length
   const stage = useRef(null)
+
+  /* Las portadas 3D son más altas que las figuras: el carrusel conserva la
+     mayor altura vista (para este ancho) y la tarjeta se estira hasta ella,
+     así la rotación nunca desplaza el resto de la página. */
+  const track = useRef(null)
+  const [trackMin, setTrackMin] = useState(0)
+  useEffect(() => {
+    const el = track.current
+    let width = window.innerWidth
+    const ro = new ResizeObserver(() => {
+      if (window.innerWidth !== width) {
+        width = window.innerWidth
+        setTrackMin(0)
+        return
+      }
+      const tallest = Math.max(...[...el.children].map((child) => child.firstElementChild?.scrollHeight ?? 0))
+      setTrackMin((value) => Math.max(value, tallest))
+    })
+    for (const child of el.children) ro.observe(child)
+    const mo = new MutationObserver(() => {
+      ro.disconnect()
+      for (const child of el.children) ro.observe(child)
+    })
+    mo.observe(el, { childList: true })
+    return () => {
+      ro.disconnect()
+      mo.disconnect()
+    }
+  }, [])
   const currentRef = useRef(0)
   const [direction, setDirection] = useState(0)
   const [figIndex, setFigIndex] = useState(0)
@@ -762,7 +822,8 @@ export default function ProjectsBento() {
   const [pageHidden, setPageHidden] = useState(false)
   const [retry, setRetry] = useState(0)
   const running = !paused && !engaged && inView && !pageHidden && !lightbox
-  const dwell = project.model ? AUTOPLAY_MODEL_MS : AUTOPLAY_MS
+  const views = getViews(project)
+  const dwell = views[figIndex]?.kind === 'img' ? AUTOPLAY_MS : AUTOPLAY_MODEL_MS
 
   useEffect(() => {
     const el = stage.current
@@ -781,11 +842,11 @@ export default function ProjectsBento() {
     const timer = setTimeout(() => {
       // Un visor de otra sección abierto: se espera otro ciclo sin avanzar.
       if (document.querySelector('[role="dialog"]')) return setRetry((n) => n + 1)
-      if (figIndex < project.figures.length - 1) showFig(figIndex + 1)
+      if (figIndex < views.length - 1) showFig(figIndex + 1)
       else go(1)
     }, dwell)
     return () => clearTimeout(timer)
-  }, [running, current, figIndex, dwell, go, showFig, project.figures.length, retry])
+  }, [running, current, figIndex, dwell, go, showFig, views.length, retry])
 
   const onPointerEnter = (event) => event.pointerType === 'mouse' && setEngaged(true)
   const onPointerLeave = (event) => event.pointerType === 'mouse' && setEngaged(false)
@@ -854,7 +915,7 @@ export default function ProjectsBento() {
           onFocus={onFocus}
           onBlur={onBlur}
         >
-          <div className="grid overflow-x-clip">
+          <div ref={track} className="grid overflow-x-clip" style={{ minHeight: trackMin || undefined }}>
             {leaving && leaving.index !== current && (
               <div
                 key={leaving.key}

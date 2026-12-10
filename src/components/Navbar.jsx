@@ -8,6 +8,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/%C3%A1ngel-urdez-203253301'
 const NAV_ITEMS = [
   { label: 'Sobre mí', href: '#sobre-mi' },
   { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Intereses', href: '#intereses' },
   { label: 'Carteles', href: '#carteles' },
   { label: 'Stack', href: '#stack' },
   { label: 'Formación', href: '#formacion' },

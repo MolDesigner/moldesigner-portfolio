@@ -3,6 +3,7 @@ import Hero from './components/Hero.jsx'
 import SobreMi from './components/SobreMi.jsx'
 import Cita from './components/Cita.jsx'
 import ProjectsBento from './components/ProjectsBento.jsx'
+import Intereses from './components/Intereses.jsx'
 import TechStack from './components/TechStack.jsx'
 import Education from './components/Education.jsx'
 import Logros from './components/Logros.jsx'
@@ -20,6 +21,7 @@ export default function App() {
         <Cita />
         <SobreMi />
         <ProjectsBento />
+        <Intereses />
         <Carteles />
         <TechStack />
         <Education />
