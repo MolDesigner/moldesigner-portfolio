@@ -57,18 +57,18 @@
     rgb(5 122 85 / 0.055) 55%,
     transparent
   );
-  --hero-bg-opacity: 0.9;
-  --hero-bg-filter: saturate(1.15) contrast(1.06);
+  --hero-bg-opacity: 1;
+  --hero-text-halo: 0 0 10px rgb(246 248 251 / 0.95), 0 0 3px rgb(246 248 251 / 0.9);
+  --hero-bg-filter: saturate(1.35) contrast(1.18);
   --hero-scrim-x: linear-gradient(
     90deg,
-    rgb(246 248 251 / 0.78) 0%,
-    rgb(246 248 251 / 0.5) 38%,
-    rgb(246 248 251 / 0.12) 70%,
-    rgb(246 248 251 / 0.2) 100%
+    rgb(246 248 251 / 0.55) 0%,
+    rgb(246 248 251 / 0.3) 38%,
+    transparent 65%
   );
   --hero-scrim-y: linear-gradient(
     180deg,
-    rgb(246 248 251 / 0.2) 0%,
+    transparent 0%,
     transparent 24%,
     transparent 62%,
     var(--color-ink) 100%
@@ -123,18 +123,18 @@
     rgb(78 240 142 / 0.065) 55%,
     transparent
   );
-  --hero-bg-opacity: 0.62;
-  --hero-bg-filter: invert(0.95) hue-rotate(178deg) saturate(1.35) contrast(1.12);
+  --hero-bg-opacity: 0.85;
+  --hero-text-halo: 0 0 10px rgb(6 10 18 / 0.95), 0 0 3px rgb(6 10 18 / 0.9);
+  --hero-bg-filter: invert(0.95) hue-rotate(178deg) saturate(1.5) contrast(1.2);
   --hero-scrim-x: linear-gradient(
     90deg,
-    rgb(6 10 18 / 0.8) 0%,
-    rgb(6 10 18 / 0.52) 38%,
-    rgb(6 10 18 / 0.15) 70%,
-    rgb(6 10 18 / 0.25) 100%
+    rgb(6 10 18 / 0.6) 0%,
+    rgb(6 10 18 / 0.32) 38%,
+    transparent 65%
   );
   --hero-scrim-y: linear-gradient(
     180deg,
-    rgb(6 10 18 / 0.3) 0%,
+    transparent 0%,
     transparent 24%,
     transparent 62%,
     var(--color-ink) 100%
