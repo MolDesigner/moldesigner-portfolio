@@ -26,6 +26,10 @@ const OVERVIEW_STEP_ID = '__overview__'
 const MODULE_HOLD_MS = 4200
 const OVERVIEW_HOLD_MS = 5200
 
+/* Pantalla táctil como entrada principal (teléfonos y tabletas). */
+const isCoarsePointer = () =>
+  typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -67,6 +71,7 @@ export default function ThreeStage({
   const [cameraPreset, setCameraPreset] = useState('iso')
   const [wheelZoomOn, setWheelZoomOn] = useState(false)
   const [expanded, setExpanded] = useState(false)
+  const [coarse] = useState(isCoarsePointer)
 
   const modules = meta.modules
   const steps = useMemo(
@@ -287,6 +292,13 @@ export default function ThreeStage({
     controls.rotateSpeed = 0.72
     controls.zoomSpeed = 0.85
     controls.panSpeed = 0.75
+    /* Táctil: un dedo gira. Integrado en la página, dos dedos hacen zoom
+       (pellizco) y giran; en pantalla completa, zoom y desplazamiento. El
+       desplazamiento vertical de un dedo se deja a la página (touch-action). */
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: stateRef.current.navActive ? THREE.TOUCH.DOLLY_PAN : THREE.TOUCH.DOLLY_ROTATE,
+    }
     controls.update()
 
     let isDragging = false
@@ -295,9 +307,14 @@ export default function ThreeStage({
     let glide = null
     let lastZoomPct = 100
 
+    // Dedos en pantalla: mientras haya alguno, el pellizco puede hacer zoom
+    // aunque el zoom con rueda siga bloqueado para no secuestrar el scroll.
+    const activeTouches = new Set()
+
     const setNavigationMode = (active) => {
-      controls.enableZoom = active
+      controls.enableZoom = active || activeTouches.size > 0
       controls.enablePan = active
+      controls.touches.TWO = active ? THREE.TOUCH.DOLLY_PAN : THREE.TOUCH.DOLLY_ROTATE
       renderer.domElement.style.touchAction = active ? 'none' : 'pan-y'
     }
 
@@ -574,16 +591,38 @@ export default function ThreeStage({
       }
     }
 
+    // Fase de captura: corre antes que OrbitControls, así el pellizco ya
+    // encuentra el zoom habilitado al empezar.
+    const onTouchStart = (e) => {
+      if (e.pointerType !== 'touch') return
+      activeTouches.add(e.pointerId)
+      controls.enableZoom = true
+    }
+    const onTouchEnd = (e) => {
+      if (e.pointerType !== 'touch') return
+      activeTouches.delete(e.pointerId)
+      if (activeTouches.size === 0) controls.enableZoom = stateRef.current.navActive
+    }
+
     const onPointerDown = (e) => {
-      pointerDownPos = { x: e.clientX, y: e.clientY }
+      // Un segundo dedo convierte el gesto en pellizco: ya no es un toque.
+      pointerDownPos = activeTouches.size > 1 ? null : { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }
+    }
+
+    // El navegador tomó el gesto (scroll de página): se descarta el toque.
+    const onPointerCancel = (e) => {
+      pointerDownPos = null
+      onTouchEnd(e)
     }
 
     const onPointerUp = (e) => {
       if (!pointerDownPos) return
       const dx = e.clientX - pointerDownPos.x
       const dy = e.clientY - pointerDownPos.y
+      // Un dedo se desplaza más que un ratón al tocar: tolerancia mayor.
+      const tapRadius = pointerDownPos.touch ? 12 : 5
       pointerDownPos = null
-      if (dx * dx + dy * dy < 25) {
+      if (dx * dx + dy * dy < tapRadius * tapRadius) {
         const modId = pickAtEvent(e)
         setTourActive(false)
         const overviewIdx = meta.modules.length
@@ -604,6 +643,9 @@ export default function ThreeStage({
     renderer.domElement.addEventListener('pointerleave', onPointerLeave)
     renderer.domElement.addEventListener('pointerdown', onPointerDown)
     renderer.domElement.addEventListener('pointerup', onPointerUp)
+    renderer.domElement.addEventListener('pointercancel', onPointerCancel)
+    renderer.domElement.addEventListener('pointerdown', onTouchStart, { capture: true })
+    renderer.domElement.addEventListener('pointerup', onTouchEnd)
 
     // ResizeObserver
     handleResize()
@@ -763,6 +805,9 @@ export default function ThreeStage({
       renderer.domElement.removeEventListener('pointerleave', onPointerLeave)
       renderer.domElement.removeEventListener('pointerdown', onPointerDown)
       renderer.domElement.removeEventListener('pointerup', onPointerUp)
+      renderer.domElement.removeEventListener('pointercancel', onPointerCancel)
+      renderer.domElement.removeEventListener('pointerdown', onTouchStart, { capture: true })
+      renderer.domElement.removeEventListener('pointerup', onTouchEnd)
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored)
       controls.dispose()
@@ -986,6 +1031,12 @@ export default function ThreeStage({
               <span className="border border-[#047857] bg-[#047857] px-1.5 py-0.5 font-semibold text-white">
                 FLUJO COMPLETO
               </span>
+            ) : coarse ? (
+              navActive ? (
+                'Un dedo rotar · Pellizca zoom · Dos dedos mover'
+              ) : (
+                'Desliza ↔ rotar · Pellizca zoom · Toca un módulo'
+              )
             ) : navActive ? (
               'Arrastra rotar · Rueda zoom · Clic der./Shift mover'
             ) : (
@@ -1288,8 +1339,9 @@ export default function ThreeStage({
                 </button>
               </div>
 
-              {/* Wheel Zoom & Pan toggle (when embedded) */}
-              {!expanded && (
+              {/* Wheel Zoom & Pan toggle (when embedded). En táctil no aplica: el
+                  pellizco ya hace zoom y activarlo atraparía el scroll. */}
+              {!expanded && !coarse && (
                 <button
                   type="button"
                   onClick={() => setWheelZoomOn((v) => !v)}
