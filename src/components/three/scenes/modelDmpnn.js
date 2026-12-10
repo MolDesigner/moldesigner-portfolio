@@ -792,7 +792,7 @@ export function createSceneContent({ THREE, scene, theme = 'dark' }) {
   mod3.add(mod3RailsMesh)
 
   // 58 Sculpted 3D Antiparallel Directional Arrowheads offset at ±0.055 X (1 DC)
-  const chevronGeo = new THREE.ConeGeometry(0.032, 0.078, 5)
+  const chevronGeo = new THREE.ConeGeometry(0.052, 0.13, 12)
   const chevronMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     roughness: palInit.isDark ? 0.24 : 0.4,
@@ -2064,8 +2064,9 @@ export function createSceneContent({ THREE, scene, theme = 'dark' }) {
       _dummy.updateMatrix()
       chevronMesh.setMatrixAt(i, _dummy.matrix)
 
-      let mix = e.polarity === 0 ? 0.48 + 0.52 * wave : 0.42 + 0.58 * wave
-      if (chFocused) mix = Math.min(1, mix + 0.2)
+      // Color siempre saturado: el pulso solo aviva, nunca lo lava hacia el gris.
+      let mix = 0.8 + 0.2 * wave
+      if (chFocused) mix = 1
       _tmpColor.copy(colEdgeBase).lerp(e.polarity === 0 ? colCyan : colRevChannel, mix)
       chevronMesh.setColorAt(i, _tmpColor)
     }
