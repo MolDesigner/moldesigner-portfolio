@@ -24,7 +24,10 @@ const CAMERA_PRESETS = [
 
 const OVERVIEW_STEP_ID = '__overview__'
 const MODULE_HOLD_MS = 4200
-const OVERVIEW_HOLD_MS = 5200
+// Final del recorrido: acercamiento (~1.5 s), despiece y órbita de ~5 s.
+const OVERVIEW_HOLD_MS = 7000
+const FINALE_CLOSE_FACTOR = 0.86 // distancia relativa a la vista ISO
+const FINALE_ORBIT_RAD_S = 0.32 // ≈ 92° en 5 s
 
 /* Pantalla táctil como entrada principal (teléfonos y tabletas). */
 const isCoarsePointer = () =>
@@ -86,6 +89,8 @@ export default function ThreeStage({
   const effectiveHoverId = tourActive ? null : hoveredId
   const activeModuleId = lockedModuleId || effectiveHoverId
   const isFullOverview = isStepOverview && !effectiveHoverId
+  const inFinale = tourActive && isStepOverview
+  const explodeShown = inFinale ? 1 : explodeTarget
   const shownModule = activeModuleId ? modules.find((m) => m.id === activeModuleId) || null : null
   const displayStepIndex =
     effectiveHoverId && isStepOverview
@@ -102,6 +107,7 @@ export default function ThreeStage({
     tourActive: false,
     tourStepIndex: 0,
     isFullOverview: false,
+    finale: false,
     navActive: false,
     cameraPreset: 'iso',
     resetCamera: null,
@@ -111,8 +117,8 @@ export default function ThreeStage({
   })
 
   useEffect(() => {
-    stateRef.current.explodeTarget = explodeTarget
-  }, [explodeTarget])
+    stateRef.current.explodeTarget = explodeShown
+  }, [explodeShown])
 
   useEffect(() => {
     stateRef.current.paused = paused
@@ -176,11 +182,18 @@ export default function ThreeStage({
     const step = steps[safeStepIndex]
     if (!step) return
     if (step.isOverview) {
-      stateRef.current.resetCamera?.({ smooth: true })
+      // Cierre del recorrido: flujo completo de cerca, desensamblado y en órbita.
+      stateRef.current.startFinale?.()
     } else {
       stateRef.current.focusModule?.(step.id, { fromTour: true })
     }
   }, [tourActive, inViewport, safeStepIndex, steps])
+
+  // Durante el cierre el despiece efectivo es total; al salir (nuevo recorrido
+  // o interacción) vuelve solo al valor que tenga el usuario.
+  useEffect(() => {
+    stateRef.current.finale = inFinale
+  }, [inFinale])
 
   // Sequential tour timer (4.2s per module, 5.2s on full-flow overview, loops cleanly)
   useEffect(() => {
@@ -373,6 +386,33 @@ export default function ThreeStage({
     stateRef.current.resetCamera = (opts) => {
       setCameraPreset('iso')
       startGlide(defaultPos, defaultTarget, opts?.smooth ? 4.2 : 7.5)
+    }
+
+    // Centro del modelo ya desensamblado: cada módulo se desplaza su
+    // explodeOffset, así que se mide su caja y se traslada ese desplazamiento.
+    const explodedCenter = () => {
+      const box = new THREE.Box3()
+      const part = new THREE.Box3()
+      scene.traverse((obj) => {
+        const off = obj.userData?.explodeOffset
+        if (!off || !obj.userData.homePos) return
+        part.setFromObject(obj)
+        if (part.isEmpty()) return
+        const shift = off.clone().multiplyScalar(1 - stateRef.current.explodeCurrent)
+        part.translate(shift)
+        box.union(part)
+      })
+      if (box.isEmpty()) return defaultTarget.clone()
+      const c = box.getCenter(new THREE.Vector3())
+      // Solo se corrige el eje del flujo (X); la altura se mantiene estable.
+      return new THREE.Vector3(c.x, defaultTarget.y, defaultTarget.z)
+    }
+
+    stateRef.current.startFinale = () => {
+      setCameraPreset('iso')
+      const target = explodedCenter()
+      const closePos = target.clone().add(defaultPos.clone().sub(defaultTarget).multiplyScalar(FINALE_CLOSE_FACTOR))
+      startGlide(closePos, target, 3.2)
     }
 
     stateRef.current.zoomBy = (factor) => {
@@ -644,6 +684,16 @@ export default function ThreeStage({
     renderer.domElement.addEventListener('pointerdown', onPointerDown)
     renderer.domElement.addEventListener('pointerup', onPointerUp)
     renderer.domElement.addEventListener('pointercancel', onPointerCancel)
+    // iOS y Android ignoran touch-action para el zoom de página: con dos dedos
+    // sobre el modelo se cancela el gesto nativo y el pellizco solo mueve la cámara.
+    const blockNativePinch = (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault()
+    }
+    const blockGesture = (e) => e.preventDefault()
+    renderer.domElement.addEventListener('touchstart', blockNativePinch, { passive: false })
+    renderer.domElement.addEventListener('touchmove', blockNativePinch, { passive: false })
+    renderer.domElement.addEventListener('gesturestart', blockGesture, { passive: false })
+    renderer.domElement.addEventListener('gesturechange', blockGesture, { passive: false })
     renderer.domElement.addEventListener('pointerdown', onTouchStart, { capture: true })
     renderer.domElement.addEventListener('pointerup', onTouchEnd)
 
@@ -710,6 +760,11 @@ export default function ThreeStage({
         } else {
           desiredDistance = null
         }
+      } else if (st.finale && !reduceMotion && !st.paused && !isDragging) {
+        // Órbita del cierre del recorrido alrededor del flujo completo desensamblado
+        const offset = camera.position.clone().sub(controls.target)
+        offset.applyAxisAngle(THREE.Object3D.DEFAULT_UP, dt * FINALE_ORBIT_RAD_S * st.speed)
+        camera.position.copy(controls.target).add(offset)
       } else if (
         // Gentle architectural idle orbit (pauses while dragging, during glides or focused module, in FRONT/TOP views, & 3.5s after interaction)
         !reduceMotion &&
@@ -806,6 +861,10 @@ export default function ThreeStage({
       renderer.domElement.removeEventListener('pointerdown', onPointerDown)
       renderer.domElement.removeEventListener('pointerup', onPointerUp)
       renderer.domElement.removeEventListener('pointercancel', onPointerCancel)
+      renderer.domElement.removeEventListener('touchstart', blockNativePinch)
+      renderer.domElement.removeEventListener('touchmove', blockNativePinch)
+      renderer.domElement.removeEventListener('gesturestart', blockGesture)
+      renderer.domElement.removeEventListener('gesturechange', blockGesture)
       renderer.domElement.removeEventListener('pointerdown', onTouchStart, { capture: true })
       renderer.domElement.removeEventListener('pointerup', onTouchEnd)
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
@@ -841,10 +900,13 @@ export default function ThreeStage({
   }, [expanded, wheelZoomOn])
 
   const isDark = theme === 'dark'
-  const isExploded = explodeTarget > 0.5
+  const isExploded = explodeShown > 0.5
   const navActive = expanded || wheelZoomOn
 
-  const toggleExplode = () => setExplodeTarget((v) => (v > 0.5 ? 0 : 1))
+  const toggleExplode = () => {
+    setTourActive(false)
+    setExplodeTarget(isExploded ? 0 : 1)
+  }
   const cycleSpeed = () => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 0.5 : 1))
   const goStep = (delta) => {
     setTourActive(false)
@@ -1285,12 +1347,15 @@ export default function ThreeStage({
                   type="range"
                   min="0"
                   max="100"
-                  value={Math.round(explodeTarget * 100)}
-                  onChange={(e) => setExplodeTarget(Number(e.target.value) / 100)}
+                  value={Math.round(explodeShown * 100)}
+                  onChange={(e) => {
+                    setTourActive(false)
+                    setExplodeTarget(Number(e.target.value) / 100)
+                  }}
                   aria-label={`Nivel de despiece de ${meta.title}`}
                   className="h-1 w-20 cursor-pointer accent-[#1a62d6]"
                 />
-                <span className="w-8 text-right tabular-nums">{Math.round(explodeTarget * 100)}%</span>
+                <span className="w-8 text-right tabular-nums">{Math.round(explodeShown * 100)}%</span>
               </label>
             </div>
 

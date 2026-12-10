@@ -130,10 +130,6 @@ export default function Hero() {
               Ángel Urdez
             </h1>
 
-            <p data-hero="text" className="mt-3 font-mono text-xs text-zinc-500 [text-shadow:var(--hero-text-halo)] sm:text-sm">
-              Luis Ángel Urdez Rojas · QFB · Maestría en Ciencias en IA (UAQ)
-            </p>
-
             <p data-hero="text" className="mt-6 max-w-[60ch] text-lg leading-relaxed text-pretty text-zinc-300 [text-shadow:var(--hero-text-halo)] sm:text-xl">
               Químico Farmacéutico Biólogo enfocado en el descubrimiento de fármacos in silico. Aplico redes
               neuronales de grafos al cribado virtual de moléculas y visión por computadora al análisis de imágenes
