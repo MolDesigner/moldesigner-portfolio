@@ -5,6 +5,7 @@ import { useReveal } from '../lib/motion.js'
 import useExitClose from '../hooks/useExitClose.js'
 import useAutoplay from '../hooks/useAutoplay.js'
 import AutoplayControls from './AutoplayControls.jsx'
+import { latin } from '../lib/latin.jsx'
 
 const AWARD_DELAY = 3500
 
@@ -55,9 +56,9 @@ function AwardShowcase({ items, active, setActive, onExpand }) {
         <p className="font-mono text-[11px] text-accent tabular-nums">
           Premio · {item.year}
         </p>
-        <h3 className="mt-2 text-2xl leading-tight font-semibold text-balance text-zinc-100">{item.title}</h3>
+        <h3 className="mt-2 text-2xl leading-tight font-semibold text-balance text-zinc-100">{latin(item.title)}</h3>
         <p className="mt-2 text-sm font-medium text-zinc-300">{item.issuer}</p>
-        <p className="mt-4 text-sm leading-relaxed text-pretty text-zinc-400">{item.detail}</p>
+        <p className="mt-4 text-sm leading-relaxed text-pretty text-zinc-400">{latin(item.detail)}</p>
         <a
           href={item.pdf}
           target="_blank"
@@ -487,7 +488,7 @@ function Viewer({ items, index, onClose: close, onStep }) {
           <p className="font-mono text-[11px] text-zinc-500 tabular-nums">
             {GROUP_LABEL[item.group]} · {item.year}
           </p>
-          <p className="mt-1 text-sm font-medium text-zinc-100">{item.title}</p>
+          <p className="mt-1 text-sm font-medium text-zinc-100">{latin(item.title)}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {item.pdf && (
@@ -540,7 +541,7 @@ function Viewer({ items, index, onClose: close, onStep }) {
         </div>
 
         <figcaption className="mx-auto mt-4 max-w-2xl text-center text-[13px] leading-relaxed text-pretty text-zinc-400">
-          <span className="text-zinc-200">{item.issuer}</span> · {item.detail}
+          <span className="text-zinc-200">{item.issuer}</span> · {latin(item.detail)}
           {item.docLabel && <span className="mt-1 block font-mono text-[11px] text-zinc-500">{item.docLabel}</span>}
         </figcaption>
 
@@ -664,7 +665,7 @@ export default function Logros() {
                     <span className="font-mono text-[11px] text-zinc-500 tabular-nums">{item.year}</span>
                   </div>
 
-                  <h3 className="mt-3 text-base leading-snug font-semibold text-balance text-zinc-100">{item.title}</h3>
+                  <h3 className="mt-3 text-base leading-snug font-semibold text-balance text-zinc-100">{latin(item.title)}</h3>
                   <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{item.issuer}</p>
 
                   <span

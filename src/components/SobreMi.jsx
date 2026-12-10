@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useReveal } from '../lib/motion.js'
 import useAutoplay from '../hooks/useAutoplay.js'
 import AutoplayControls from './AutoplayControls.jsx'
+import { latin } from '../lib/latin.jsx'
 
 /* Lo aprendido por cuenta propia, del más reciente al más antiguo. Todo
    proviene de los certificados de la sección de logros (grupo «Cursos»). */
@@ -129,7 +130,7 @@ function AboutCarousel() {
                 {slide.title}
               </h3>
               <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-pretty text-zinc-300 sm:text-base">
-                {slide.text}
+                {latin(slide.text)}
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {slide.tags.map((tag) => (

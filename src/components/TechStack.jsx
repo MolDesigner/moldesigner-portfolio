@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Atom, Brain, Database, FlaskConical, Languages, TerminalSquare } from 'lucide-react'
 import { DUR, EASE, MEDIA, gsap, useGSAP, useReveal } from '../lib/motion.js'
 import MagicCard from './magic/MagicCard.jsx'
+import { latin } from '../lib/latin.jsx'
 
 /* El stack se ordena como el recorrido real de un proyecto de descubrimiento
    de fármacos: del dato químico al modelo, a la simulación y al matraz. Por eso
@@ -173,7 +174,7 @@ export default function TechStack() {
                             href={item.href}
                             className="inline-block rounded-md border border-line bg-surface-2 px-2 py-0.5 text-[11px] text-zinc-300 transition-ui can-hover:hover:border-accent/45 can-hover:hover:text-zinc-100"
                           >
-                            {item.label}
+                            {latin(item.label)}
                           </a>
                         </li>
                       ))}

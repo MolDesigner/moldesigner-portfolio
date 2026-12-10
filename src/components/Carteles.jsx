@@ -5,6 +5,7 @@ import { useReveal } from '../lib/motion.js'
 import useExitClose from '../hooks/useExitClose.js'
 import useAutoplay from '../hooks/useAutoplay.js'
 import AutoplayControls from './AutoplayControls.jsx'
+import { latin } from '../lib/latin.jsx'
 
 const POSTER_DELAY = 4000
 
@@ -250,7 +251,7 @@ export default function Carteles() {
                 {poster.award}
               </p>
             )}
-            <h3 className="text-lg leading-snug font-semibold text-balance text-zinc-100">{poster.title}</h3>
+            <h3 className="text-lg leading-snug font-semibold text-balance text-zinc-100">{latin(poster.title)}</h3>
             <p className="mt-3 text-sm leading-relaxed text-pretty">{poster.summary}</p>
             <dl className="mt-5 space-y-3 border-t border-line pt-4 text-[13px]">
               <div>

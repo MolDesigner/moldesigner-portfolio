@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Award, BadgeCheck, BookOpen, GraduationCap, Trophy } from 'lucide-react'
 import { useReveal } from '../lib/motion.js'
 import MagicCard from './magic/MagicCard.jsx'
+import { latin } from '../lib/latin.jsx'
 
 const DEGREES = [
   {
@@ -71,7 +72,7 @@ export default function Education() {
               </div>
               <h3 className="mt-6 text-xl leading-snug font-semibold tracking-tight text-zinc-100">{title}</h3>
               <p className="mt-1.5 text-sm font-medium text-zinc-300">{school}</p>
-              <p className="mt-3 text-sm leading-relaxed text-pretty text-zinc-400">{note}</p>
+              <p className="mt-3 text-sm leading-relaxed text-pretty text-zinc-400">{latin(note)}</p>
               {credential && (
                 <p className="mt-4 inline-flex items-center gap-2 rounded-md border border-line bg-fg/[0.03] px-2.5 py-1">
                   <BadgeCheck className="size-3.5 text-accent-3" aria-hidden="true" />

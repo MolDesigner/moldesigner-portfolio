@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { DUR, EASE, MEDIA, STAGGER, gsap, useGSAP, useReveal } from '../lib/motion.js'
 import useExitClose from '../hooks/useExitClose.js'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, Box, Dna, FileText, FlaskConical, Maximize2, Pause, Play, Microscope, Network, Pill, ScanSearch, Sparkles, X } from 'lucide-react'
+import { latin } from '../lib/latin.jsx'
 
 const IMG = '/images/projects'
 const AUTOPLAY_MS = 4500
@@ -368,7 +369,7 @@ function Brief({ id, brief, tone }) {
         aria-labelledby={`${id}-tab-${active}`}
         className="grid-enter mt-3 h-[6lh] overflow-y-auto pr-1 text-sm leading-relaxed text-pretty text-zinc-300 [scrollbar-width:thin]"
       >
-        {brief[active]}
+        {latin(brief[active])}
       </p>
     </div>
   )
@@ -463,9 +464,9 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
           <span className="text-accent tabular-nums">{period}</span> · {label}
         </p>
         <h3 className="mt-2 line-clamp-3 min-h-[3lh] text-xl leading-snug font-semibold tracking-tight text-balance text-zinc-100 sm:text-[1.4rem]">
-          {title}
+          {latin(title)}
         </h3>
-        <p className="mt-3 line-clamp-3 min-h-[3lh] text-sm leading-relaxed text-pretty text-zinc-400">{summary}</p>
+        <p className="mt-3 line-clamp-3 min-h-[3lh] text-sm leading-relaxed text-pretty text-zinc-400">{latin(summary)}</p>
 
         <Brief id={id} brief={brief} tone={tone} />
 
@@ -556,7 +557,7 @@ function Slide({ project, onOpen, direction, figIndex, underIndex, figDir, onSel
         <div className="mt-4 flex h-11 items-center justify-between gap-4">
           <p className="flex min-w-0 items-center gap-2 text-[11px] leading-snug text-zinc-500">
             {figure?.pdf && <PdfBadge className="shrink-0 border border-line" />}
-            <span className="line-clamp-2">{view.kind === '3d' ? view.note : view.kind === 'pdb' ? figureNote : figure.alt}</span>
+            <span className="line-clamp-2">{view.kind === '3d' ? view.note : view.kind === 'pdb' ? figureNote : latin(figure.alt)}</span>
           </p>
           {views.length > 1 && (
             <div className="flex shrink-0 gap-1.5">
@@ -641,7 +642,7 @@ function Lightbox({ state, onClose: close, onStep }) {
       <div className="modal-panel mx-auto flex w-full max-w-5xl items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="font-mono text-[11px] text-zinc-500">{project.label}</p>
-          <p className="mt-1 text-sm font-medium text-zinc-100">{project.title}</p>
+          <p className="mt-1 text-sm font-medium text-zinc-100">{latin(project.title)}</p>
         </div>
         <button
           ref={closeBtnRef}
@@ -669,7 +670,7 @@ function Lightbox({ state, onClose: close, onStep }) {
         </div>
 
         <figcaption className="mx-auto mt-4 max-w-3xl text-center text-[13px] leading-relaxed text-pretty text-zinc-400">
-          {figure.caption}
+          {latin(figure.caption)}
           {figure.pdf && (
             <a
               href={figure.pdf}

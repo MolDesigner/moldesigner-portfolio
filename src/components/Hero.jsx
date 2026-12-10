@@ -131,7 +131,7 @@ export default function Hero() {
             </h1>
 
             <p data-hero="text" className="mt-6 max-w-[60ch] text-lg leading-relaxed text-pretty text-zinc-300 [text-shadow:var(--hero-text-halo)] sm:text-xl">
-              Químico Farmacéutico Biólogo enfocado en el descubrimiento de fármacos in silico. Aplico redes
+              Químico Farmacéutico Biólogo enfocado en el descubrimiento de fármacos <i lang="la">in silico</i>. Aplico redes
               neuronales de grafos al cribado virtual de moléculas y visión por computadora al análisis de imágenes
               biomédicas.
             </p>
