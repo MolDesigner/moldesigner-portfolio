@@ -6,6 +6,8 @@ const QUOTE_ES =
 
 /* Ritmo de terminal: lento y con pausas en la puntuación. */
 const CHAR_MS = 38
+// Factor global de ritmo (0.9 = 10 % más rápido).
+const SPEED = 0.9
 const PAUSE_MS = { ',': 170, ':': 240, '.': 380 }
 // Variación pequeña y determinista para que el tecleo no suene mecánico.
 const jitter = (i) => ((i * 37) % 11) * 2
@@ -43,7 +45,7 @@ export default function Cita() {
   useEffect(() => {
     if (!started || shown >= total) return
     const prev = [...QUOTE_ES][shown - 1]
-    const delay = (shown === 0 ? 450 : CHAR_MS + jitter(shown)) + (PAUSE_MS[prev] ?? 0)
+    const delay = ((shown === 0 ? 450 : CHAR_MS + jitter(shown)) + (PAUSE_MS[prev] ?? 0)) * SPEED
     const timer = setTimeout(() => setShown((n) => n + 1), delay)
     return () => clearTimeout(timer)
   }, [started, shown, total])
