@@ -655,3 +655,28 @@ p a:active {
     transform: none !important;
   }
 }
+
+/* Cursor de terminal de la cita: bloque que parpadea en el color de acento. */
+.term-caret {
+  position: absolute;
+  bottom: -0.1em;
+  left: 0.08em;
+  width: 0.46em;
+  height: 0.98em;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgb(var(--flicker-rgb) / 0.55);
+  animation: term-blink 1.05s steps(1, end) infinite;
+}
+.term-caret[data-typing] {
+  animation: none;
+}
+@keyframes term-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-caret {
+    animation: none;
+  }
+}

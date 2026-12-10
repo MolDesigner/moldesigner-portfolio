@@ -1,44 +1,55 @@
-import { useRef } from 'react'
-import { MEDIA, gsap, useGSAP, useReveal } from '../lib/motion.js'
+import { useEffect, useRef, useState } from 'react'
+import { MEDIA, useReveal } from '../lib/motion.js'
 
 const QUOTE_ES =
   '«Química: compuestos, átomos, moléculas, enlaces, estructuras, modelos, reacciones. Estos son los conceptos básicos de la disciplina, al igual que los pinceles, los pigmentos y el lienzo del artista.»'
 
+/* Ritmo de terminal: lento y con pausas en la puntuación. */
+const CHAR_MS = 38
+const PAUSE_MS = { ',': 170, ':': 240, '.': 380 }
+// Variación pequeña y determinista para que el tecleo no suene mecánico.
+const jitter = (i) => ((i * 37) % 11) * 2
+
 /* Cita de Roald Hoffmann, en español y en inglés. Cada idioma va en su propio
    blockquote con `lang`, para lectores de pantalla y buscadores.
-   La versión en español se escribe letra por letra al ritmo del scroll (al
-   subir se «borra»). Los lectores de pantalla leen la frase completa y, con
-   movimiento reducido, se muestra entera desde el principio. */
+   La versión en español se escribe sola, como en una terminal, la primera vez
+   que la cita entra en pantalla. Las letras pendientes ya ocupan su lugar
+   (transparentes), así el texto nunca se recoloca. Los lectores de pantalla
+   leen la frase completa y, con movimiento reducido, se muestra entera. */
 export default function Cita() {
   const revealRef = useRef(null)
-  const typeRef = useRef(null)
   useReveal(revealRef)
+  const total = [...QUOTE_ES].length
+  const [shown, setShown] = useState(() => (window.matchMedia(MEDIA.reduce).matches ? total : 0))
+  const [started, setStarted] = useState(false)
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add(MEDIA.motion, () => {
-        const chars = gsap.utils.toArray('[data-char]', typeRef.current)
-        gsap.fromTo(
-          chars,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 0.35,
-            stagger: 0.05,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: revealRef.current,
-              start: 'top 85%',
-              end: 'bottom 60%',
-              scrub: 0.6,
-            },
-          },
-        )
-      })
-    },
-    { scope: revealRef },
-  )
+  useEffect(() => {
+    if (shown >= total) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.45 },
+    )
+    io.observe(revealRef.current)
+    return () => io.disconnect()
+    // Solo al montar: la escritura ocurre una vez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    if (!started || shown >= total) return
+    const prev = [...QUOTE_ES][shown - 1]
+    const delay = (shown === 0 ? 450 : CHAR_MS + jitter(shown)) + (PAUSE_MS[prev] ?? 0)
+    const timer = setTimeout(() => setShown((n) => n + 1), delay)
+    return () => clearTimeout(timer)
+  }, [started, shown, total])
+
+  const typing = shown < total
+  let index = 0
 
   const words = QUOTE_ES.split(' ')
 
@@ -54,17 +65,31 @@ export default function Cita() {
           <blockquote lang="es">
             <p className="font-display text-2xl leading-snug font-normal text-balance text-zinc-100 italic sm:text-[2.1rem] sm:leading-[1.28]">
               <span className="sr-only">{QUOTE_ES}</span>
-              <span ref={typeRef} aria-hidden="true">
+              <span aria-hidden="true">
+                {shown === 0 && <Caret typing={false} />}
                 {words.map((word, w) => (
                   <span key={w}>
                     <span className="whitespace-nowrap">
-                      {[...word].map((char, c) => (
-                        <span key={c} data-char>
-                          {char}
-                        </span>
-                      ))}
+                      {[...word].map((char, c) => {
+                        const i = index++
+                        return (
+                          <span key={c} className={i < shown ? '' : 'opacity-0'}>
+                            {char}
+                            {i === shown - 1 && <Caret typing={typing} />}
+                          </span>
+                        )
+                      })}
                     </span>
-                    {w < words.length - 1 && ' '}
+                    {w < words.length - 1 &&
+                      (() => {
+                        const i = index++
+                        return (
+                          <span className={i < shown ? '' : 'opacity-0'}>
+                            {' '}
+                            {i === shown - 1 && <Caret typing={typing} />}
+                          </span>
+                        )
+                      })()}
                   </span>
                 ))}
               </span>
@@ -80,5 +105,15 @@ export default function Cita() {
         </figure>
       </div>
     </section>
+  )
+}
+
+/* Cursor de ancho cero en el flujo del texto: se dibuja encima sin desplazar
+   ninguna letra. Mientras teclea queda fijo; en reposo parpadea. */
+function Caret({ typing }) {
+  return (
+    <span className="relative inline-block w-0">
+      <span className="term-caret" data-typing={typing || undefined} />
+    </span>
   )
 }
