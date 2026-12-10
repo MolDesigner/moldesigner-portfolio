@@ -57,7 +57,7 @@
     rgb(5 122 85 / 0.055) 55%,
     transparent
   );
-  --hero-bg-opacity: 0.9;
+  --hero-bg-opacity: 0.45;
   --hero-text-halo: 0 0 10px rgb(246 248 251 / 0.95), 0 0 3px rgb(246 248 251 / 0.9);
   --hero-bg-filter: saturate(1.35) contrast(1.18);
   --hero-scrim-x: linear-gradient(
@@ -123,7 +123,7 @@
     rgb(78 240 142 / 0.065) 55%,
     transparent
   );
-  --hero-bg-opacity: 0.75;
+  --hero-bg-opacity: 0.4;
   --hero-text-halo: 0 0 10px rgb(6 10 18 / 0.95), 0 0 3px rgb(6 10 18 / 0.9);
   --hero-bg-filter: invert(0.95) hue-rotate(178deg) saturate(1.5) contrast(1.2);
   --hero-scrim-x: linear-gradient(

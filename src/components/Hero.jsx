@@ -88,8 +88,8 @@ export default function Hero() {
           height={1080}
           fetchPriority="high"
           decoding="async"
-          className="h-[112%] w-full -translate-y-[4%] object-cover object-center select-none"
-          style={{ opacity: 'var(--hero-bg-opacity)', filter: 'var(--hero-bg-filter)' }}
+          className="absolute top-0 left-[-44%] h-[112%] w-[145%] max-w-none -translate-y-[4%] object-cover select-none"
+          style={{ opacity: 'var(--hero-bg-opacity)', filter: 'var(--hero-bg-filter)', objectPosition: '65% 46%' }}
         />
         <div className="absolute inset-0" style={{ background: 'var(--hero-scrim-x)' }} />
         <div className="absolute inset-0" style={{ background: 'var(--hero-scrim-y)' }} />
