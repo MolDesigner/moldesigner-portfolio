@@ -210,8 +210,9 @@ export default function Divulgacion() {
           Divulgación científica
         </h2>
         <p className="mt-3 max-w-2xl text-pretty">
-          Videos cortos para explicar química, biología estructural y biomedicina de forma visual. Desde el video sobre
-          bioluminiscencia —primer lugar del concurso de la AMQO— hasta las cápsulas más recientes publicadas en{' '}
+          Videos cortos de química, biología e inteligencia artificial hechos por pasión científica, con el propósito de
+          impulsar la divulgación en México y Latinoamérica. Desde la bioluminiscencia —primer lugar del concurso de la
+          AMQO— hasta las cápsulas más recientes de{' '}
           <span className="font-mono text-[0.95em] text-zinc-200">{INSTAGRAM_HANDLE}</span>.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
