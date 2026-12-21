@@ -3,6 +3,7 @@ import { Award, Download, Volume2 } from 'lucide-react'
 import { useReveal } from '../lib/motion.js'
 import ZoomCanvas from './ZoomCanvas.jsx'
 import {
+  FACEBOOK_URL,
   FacebookIcon,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -36,7 +37,11 @@ const VIDEOS = [
     poster: '/media/divulgacion-bioluminiscencia.webp',
     width: 810,
     height: 1280,
-    links: [],
+    links: [
+      { label: 'Instagram', href: 'https://www.instagram.com/woler_c6h6/reel/C0PFSM1LHe8/', Icon: InstagramIcon },
+      { label: 'TikTok', href: 'https://www.tiktok.com/@woler_c6h6/video/7306910696539819269', Icon: TikTokIcon },
+      { label: 'Facebook', href: 'https://www.facebook.com/reel/1539964593419423', Icon: FacebookIcon },
+    ],
   },
   {
     id: 'alphafold',
@@ -228,6 +233,15 @@ export default function Divulgacion() {
             <TikTokIcon className="size-4 text-accent" />
             TikTok · {INSTAGRAM_HANDLE}
           </a>
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-zinc-100 shadow-xs transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.06]"
+          >
+            <FacebookIcon className="size-4 text-accent" />
+            Facebook · WOLER
+          </a>
         </div>
       </header>
 
@@ -300,31 +314,30 @@ export default function Divulgacion() {
                 <h3 className="mt-3 text-xl leading-snug font-semibold text-balance text-zinc-100">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-pretty text-zinc-400">{item.summary}</p>
 
-                <div className="mt-auto pt-4">
-                  {item.awarded ? (
+                <div className="mt-auto flex flex-col gap-2 pt-4">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {item.links.map(({ label, href, Icon }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Ver «${item.title}» en ${label}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.06] can-hover:hover:text-zinc-100"
+                      >
+                        <Icon className="size-3.5 text-accent" />
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                  {item.awarded && (
                     <a
                       href="#constancia-divulgacion"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.06]"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-amber-500/25 bg-amber-400/[0.07] px-3 py-1.5 text-xs font-medium text-amber-800 transition-ui can-hover:hover:border-amber-500/45 can-hover:hover:bg-amber-400/[0.12]"
                     >
-                      <Award className="size-3.5 text-amber-700" aria-hidden="true" />
+                      <Award className="size-3.5" aria-hidden="true" />
                       Ver reconocimiento AMQO
                     </a>
-                  ) : (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {item.links.map(({ label, href, Icon }) => (
-                        <a
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Ver «${item.title}» en ${label}`}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition-ui can-hover:hover:border-accent/45 can-hover:hover:bg-accent/[0.06] can-hover:hover:text-zinc-100"
-                        >
-                          <Icon className="size-3.5 text-accent" />
-                          {label}
-                        </a>
-                      ))}
-                    </div>
                   )}
                 </div>
               </div>

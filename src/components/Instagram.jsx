@@ -2,6 +2,7 @@
 export const INSTAGRAM_URL = 'https://www.instagram.com/woler_c6h6'
 export const INSTAGRAM_HANDLE = '@woler_c6h6'
 export const TIKTOK_URL = 'https://www.tiktok.com/@woler_c6h6'
+export const FACEBOOK_URL = 'https://www.facebook.com/people/WOLER/61553234380220/'
 
 export function InstagramIcon(props) {
   return (
